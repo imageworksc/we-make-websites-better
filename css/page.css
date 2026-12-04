@@ -6,7 +6,7 @@
    Sections follow the page, top to bottom:
      0. Running inside Drupal
      1. Base and text measure
-     2. Hero
+     2. Hero (copy and the form)
      3. Slim sections (shared head and closing row)
         How We Use AI (card)
      4. Your Business Deserves
@@ -14,10 +14,11 @@
      6. Try Before You Buy
      7. Website Worth Marketing
      8. Nearly 30 Years
-     9. Contact form
-    10. Phone call bar
-    11. Breakpoints (widest first)
-    12. Large screens (QHD, 4K, 5K)
+     9. Form card (in the hero)
+    10. Let's Talk (copy and the rising-curve graphic)
+    11. Phone call bar
+    12. Breakpoints (widest first)
+    13. Large screens (QHD, 4K, 5K)
    ========================================================================== */
 
 /* 0. Running inside Drupal
@@ -81,167 +82,29 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-hero .wm-hero-sub { max-width: 60ch; }
 
-/* copy on the left, a small graphic on the right */
+/* copy on the left, the form card on the right (it stacks under the copy
+   below 1200px, see Breakpoints) */
 .wm-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: clamp(32px, 4.5vw, 64px);
   align-items: center;
 }
 
-/* the hero with the form: copy on the left, the form card on the right */
-.wm-hero-grid--form {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-  gap: clamp(32px, 4.5vw, 64px);
-}
+/* the form a little more compact in the hero, so the band stays close to
+   one screen */
+.wm-hero-grid .wm-form-card { padding: clamp(22px, 2.6vw, 32px); }
 
-.wm-hero-grid--form .wm-form-card { padding: clamp(22px, 2.6vw, 32px); }
+.wm-hero-grid .wm-form-card__title { margin-bottom: 18px; font-size: 20px; }
 
-.wm-hero-grid--form .wm-form-card__title { margin-bottom: 18px; font-size: 20px; }
+.wm-hero-grid .wm-field { margin-bottom: 12px; }
 
-/* a little more compact in the hero, so the band stays close to one screen */
-.wm-hero-grid--form .wm-field { margin-bottom: 12px; }
+.wm-hero-grid .wm-field :is(input, select) { min-height: 44px; padding-block: 9px; }
 
-.wm-hero-grid--form .wm-field :is(input, select) { min-height: 44px; padding-block: 9px; }
+.wm-hero-grid .wm-field textarea { min-height: 76px; }
 
-.wm-hero-grid--form .wm-field textarea { min-height: 76px; }
+.wm-hero-grid .wm-form-card__alt { margin-top: 12px; }
 
-.wm-hero-grid--form .wm-form-card__alt { margin-top: 12px; }
-
-/* in Let's Talk the graphic sits beside the copy, centred on it */
-.wm-lift--contact { justify-self: center; }
-
-/* the hero graphic: one upward curve from today to a lot better, floating
-   free on the hero washes (no card), its three words as tags. */
-.wm-lift {
-  position: relative;
-  justify-self: end;
-  width: 100%;
-  max-width: 340px;
-  padding: 34px 0 0;
-}
-
-.wm-lift__chart { display: block; width: 100%; height: auto; overflow: visible; }
-
-.wm-lift__base { stroke: rgba(20, 60, 102, .14); stroke-width: 1.5; }
-
-.wm-lift__grid { stroke: rgba(20, 60, 102, .07); stroke-width: 1; stroke-dasharray: 2 5; }
-
-/* the site nobody touches: flat, grey, dashed */
-.wm-lift__flat {
-  fill: none;
-  stroke: #b8c4d4;
-  stroke-width: 2;
-  stroke-dasharray: 5 6;
-  stroke-linecap: round;
-}
-
-/* three milestones on the way up, from the improvements the page lists */
-.wm-lift__stem { stroke: rgba(92, 154, 46, .35); stroke-width: 1.5; stroke-dasharray: 2 3; }
-
-.wm-lift__node { fill: var(--wm-white); stroke: var(--wm-green); stroke-width: 2.5; }
-
-.wm-lift__chip {
-  fill: var(--wm-white);
-  stroke: var(--wm-border);
-  stroke-width: 1;
-  filter: drop-shadow(0 3px 6px rgba(20, 40, 80, .12));
-}
-
-.wm-lift__step use { color: var(--wm-blue); }
-
-.wm-lift__txt {
-  fill: var(--wm-navy);
-  font-family: inherit;
-  font-size: 9.5px;
-  font-weight: 700;
-}
-
-.wm-lift__txt--end { text-anchor: end; }
-
-.wm-lift__area { fill: var(--wm-green); opacity: .12; }
-
-.wm-lift__line {
-  fill: none;
-  stroke: var(--wm-green);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
-.wm-lift__from { fill: var(--wm-white); stroke: #b8c4d4; stroke-width: 3; }
-
-.wm-lift__halo { fill: var(--wm-green); opacity: .18; }
-
-.wm-lift__to { fill: var(--wm-green); stroke: var(--wm-white); stroke-width: 3; }
-
-/* the three words as tags */
-.wm-lift__tag {
-  position: absolute;
-  z-index: 1;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(20, 40, 80, .06), 0 6px 16px rgba(20, 40, 80, .1);
-}
-
-.wm-lift__tag--site {
-  top: 0;
-  left: 0;
-  background: var(--wm-white);
-  color: var(--wm-navy);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.wm-lift__tag--from {
-  left: -6px;
-  bottom: 14px;
-  background: var(--wm-white);
-  color: var(--wm-muted);
-}
-
-.wm-lift__tag--to {
-  right: -10px;
-  top: 4px;
-  background: var(--wm-green);
-  color: var(--wm-white);
-}
-
-/* it floats: a slow rise and fall, the chart and its tags together */
-@media (prefers-reduced-motion: no-preference) {
-  .wm-lift { animation: wm-lift-float 6s ease-in-out 2s infinite; }
-}
-
-@keyframes wm-lift-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-/* the line draws itself once, when its section scrolls into view (script.js
-   marks the section .is-revealed). The hidden start state is set only while
-   that script runs (data-anim), so without it the chart simply shows whole. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-anim="on"] .wm-lift__line { stroke-dasharray: 320; stroke-dashoffset: 320; }
-  [data-anim="on"] :is(.wm-lift__halo, .wm-lift__to, .wm-lift__step) { opacity: 0; }
-  .is-revealed .wm-lift__line { animation: wm-lift-draw 1.4s .3s var(--wm-ease) forwards; }
-  .is-revealed :is(.wm-lift__halo, .wm-lift__to) { animation: wm-lift-pop .4s 1.5s var(--wm-ease) forwards; }
-  .is-revealed .wm-lift__halo { animation-name: wm-lift-halo; }
-  .is-revealed .wm-lift__step { animation: wm-lift-pop .45s var(--wm-ease) forwards; }
-  .is-revealed .wm-lift__step--1 { animation-delay: .8s; }
-  .is-revealed .wm-lift__step--2 { animation-delay: 1.05s; }
-  .is-revealed .wm-lift__step--3 { animation-delay: 1.3s; }
-}
-
-@keyframes wm-lift-draw { to { stroke-dashoffset: 0; } }
-
-@keyframes wm-lift-pop { to { opacity: 1; } }
-
-@keyframes wm-lift-halo { to { opacity: .18; } }
 
 /* 3. Slim sections
    --------------------------------------------------------------------------
@@ -766,19 +629,8 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   color: #ff8a80;
 }
 
-/* 9. Contact form
+/* 9. Form card (it sits in the hero)
    -------------------------------------------------------------------------- */
-
-.wm-contact {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  gap: clamp(36px, 5vw, 76px);
-  align-items: center;
-}
-
-.wm-contact__copy { display: flex; flex-direction: column; gap: 16px; }
-
-.wm-contact__copy .wm-sec-title { margin: 0; }
 
 .wm-form-card {
   padding: clamp(24px, 3.4vw, 40px);
@@ -876,7 +728,157 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-form-card.is-sent .wm-form-card__ok { display: block; }
 
-/* 10. Phone call bar
+/* 10. Let's Talk
+   --------------------------------------------------------------------------
+   The closing copy with a button up to the form, and the rising-curve
+   graphic beside it. The curve draws itself when the section scrolls in. */
+
+.wm-contact {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+}
+
+.wm-contact__copy { display: flex; flex-direction: column; gap: 16px; }
+
+.wm-contact__copy .wm-sec-title { margin: 0; }
+
+/* the rising-curve graphic: one upward curve from today to a lot better,
+   free of any card, its three words as tags. Aligned to the right of the
+   copy. */
+.wm-lift {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 340px;
+  padding: 34px 0 0;
+}
+
+.wm-lift__chart { display: block; width: 100%; height: auto; overflow: visible; }
+
+.wm-lift__base { stroke: rgba(20, 60, 102, .14); stroke-width: 1.5; }
+
+.wm-lift__grid { stroke: rgba(20, 60, 102, .07); stroke-width: 1; stroke-dasharray: 2 5; }
+
+/* the site nobody touches: flat, grey, dashed */
+.wm-lift__flat {
+  fill: none;
+  stroke: #b8c4d4;
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+  stroke-linecap: round;
+}
+
+/* three milestones on the way up, from the improvements the page lists */
+.wm-lift__stem { stroke: rgba(92, 154, 46, .35); stroke-width: 1.5; stroke-dasharray: 2 3; }
+
+.wm-lift__node { fill: var(--wm-white); stroke: var(--wm-green); stroke-width: 2.5; }
+
+.wm-lift__chip {
+  fill: var(--wm-white);
+  stroke: var(--wm-border);
+  stroke-width: 1;
+  filter: drop-shadow(0 3px 6px rgba(20, 40, 80, .12));
+}
+
+.wm-lift__step use { color: var(--wm-blue); }
+
+.wm-lift__txt {
+  fill: var(--wm-navy);
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.wm-lift__txt--end { text-anchor: end; }
+
+.wm-lift__area { fill: var(--wm-green); opacity: .12; }
+
+.wm-lift__line {
+  fill: none;
+  stroke: var(--wm-green);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.wm-lift__from { fill: var(--wm-white); stroke: #b8c4d4; stroke-width: 3; }
+
+.wm-lift__halo { fill: var(--wm-green); opacity: .18; }
+
+.wm-lift__to { fill: var(--wm-green); stroke: var(--wm-white); stroke-width: 3; }
+
+/* the three words as tags */
+.wm-lift__tag {
+  position: absolute;
+  z-index: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(20, 40, 80, .06), 0 6px 16px rgba(20, 40, 80, .1);
+}
+
+.wm-lift__tag--site {
+  top: 0;
+  left: 0;
+  background: var(--wm-white);
+  color: var(--wm-navy);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.wm-lift__tag--from {
+  left: -6px;
+  bottom: 14px;
+  background: var(--wm-white);
+  color: var(--wm-muted);
+}
+
+.wm-lift__tag--to {
+  right: -10px;
+  top: 4px;
+  background: var(--wm-green);
+  color: var(--wm-white);
+}
+
+/* it floats: a slow rise and fall, the chart and its tags together */
+@media (prefers-reduced-motion: no-preference) {
+  .wm-lift { animation: wm-lift-float 6s ease-in-out 2s infinite; }
+}
+
+@keyframes wm-lift-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* the line draws itself once, when its section scrolls into view (script.js
+   marks the section .is-revealed). The hidden start state is set only while
+   that script runs (data-anim), so without it the chart simply shows whole. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-anim="on"] .wm-lift__line { stroke-dasharray: 320; stroke-dashoffset: 320; }
+  [data-anim="on"] :is(.wm-lift__halo, .wm-lift__to, .wm-lift__step) { opacity: 0; }
+  .is-revealed .wm-lift__line { animation: wm-lift-draw 1.4s .3s var(--wm-ease) forwards; }
+  .is-revealed :is(.wm-lift__halo, .wm-lift__to) { animation: wm-lift-pop .4s 1.5s var(--wm-ease) forwards; }
+  .is-revealed .wm-lift__halo { animation-name: wm-lift-halo; }
+  .is-revealed .wm-lift__step { animation: wm-lift-pop .45s var(--wm-ease) forwards; }
+  .is-revealed .wm-lift__step--1 { animation-delay: .8s; }
+  .is-revealed .wm-lift__step--2 { animation-delay: 1.05s; }
+  .is-revealed .wm-lift__step--3 { animation-delay: 1.3s; }
+}
+
+@keyframes wm-lift-draw { to { stroke-dashoffset: 0; } }
+
+@keyframes wm-lift-pop { to { opacity: 1; } }
+
+@keyframes wm-lift-halo { to { opacity: .18; } }
+
+
+/* 11. Phone call bar
    --------------------------------------------------------------------------
    Hidden while the hero buttons or the form are on screen (page.js). */
 
@@ -898,13 +900,13 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-mbar .wm-btn { width: 100%; }
 
-/* 11. Breakpoints (widest first)
+/* 12. Breakpoints (widest first)
    -------------------------------------------------------------------------- */
 
 /* the hero stacks before the form squeezes the two-line title */
 @media (max-width: 1199px) {
-  .wm-hero-grid--form { grid-template-columns: minmax(0, 1fr); }
-  .wm-hero-grid--form .wm-form-card { width: 100%; max-width: 640px; }
+  .wm-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .wm-hero-grid .wm-form-card { width: 100%; max-width: 640px; }
 }
 
 @media (max-width: 1000px) {
@@ -915,9 +917,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 }
 
 @media (max-width: 900px) {
-  .wm-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .wm-lift,
-  .wm-lift--contact { justify-self: start; }
+  .wm-lift { justify-self: start; }
   .wm-br-d { display: none; }
 }
 
@@ -956,7 +956,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   .wm-feat-list li:nth-child(2) { border-top: 0; }
 }
 
-/* 12. Large screens
+/* 13. Large screens
    --------------------------------------------------------------------------
    Scale the whole layout, header and footer included, so it keeps its
    proportions on QHD, 4K (3840px) and 5K (5120px) displays instead of
