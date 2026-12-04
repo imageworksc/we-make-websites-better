@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#143c66">
 <link rel="stylesheet" href="css/styles.css?v=32">
 <link rel="stylesheet" href="css/chrome.css?v=30">
-<link rel="stylesheet" href="css/page.css?v=66">
+<link rel="stylesheet" href="css/page.css?v=69">
 </head>
 <body>
 <a class="wm-skip-to-content" href="#wm-main">Skip to content</a>
@@ -107,7 +107,7 @@
       <span class="wm-hero-wash__b"></span>
       <span class="wm-hero-wash__s"></span>
     </div>
-    <div class="wm-wrap wm-hero-inner wm-hero-grid">
+    <div class="wm-wrap wm-hero-inner wm-hero-grid wm-hero-grid--form">
       <div class="wm-hero-main">
         <h1 id="hero-title">We Make Websites Better.<br><span class="wm-accent">A Lot Better.</span></h1>
         <p class="wm-hero-sub">We help businesses transform <strong>outdated, ineffective, or poorly designed websites</strong> into beautiful, custom-designed websites that impress customers and leave a lasting impression. <strong>No templates. No AI-generated websites.</strong></p>
@@ -117,44 +117,58 @@
         </div>
       </div>
 
-      <!-- The headline in one gesture: your website today, then a lot better.
-           Decorative; the copy carries the meaning. -->
-      <div class="wm-lift" aria-hidden="true">
-        <span class="wm-lift__tag wm-lift__tag--site">Your website</span>
-        <span class="wm-lift__tag wm-lift__tag--from">Today</span>
-        <span class="wm-lift__tag wm-lift__tag--to">A lot better</span>
-        <svg class="wm-lift__chart" viewBox="0 0 280 138">
-          <line class="wm-lift__grid" x1="10" y1="40" x2="270" y2="40"/>
-          <line class="wm-lift__grid" x1="10" y1="86" x2="270" y2="86"/>
-          <line class="wm-lift__base" x1="10" y1="132" x2="270" y2="132"/>
-          <path class="wm-lift__flat" d="M22 116 C 110 116, 180 114, 258 112"/>
-          <path class="wm-lift__area" d="M22 116 C 90 116, 120 98, 160 70 S 230 26, 258 22 L 258 132 L 22 132 Z"/>
-          <path class="wm-lift__line" d="M22 116 C 90 116, 120 98, 160 70 S 230 26, 258 22"/>
-          <circle class="wm-lift__from" cx="22" cy="116" r="6"/>
-          <g class="wm-lift__step wm-lift__step--1">
-            <line class="wm-lift__stem" x1="101.5" y1="103.5" x2="101.5" y2="86"/>
-            <circle class="wm-lift__node" cx="101.5" cy="103.5" r="4"/>
-            <circle class="wm-lift__chip" cx="101.5" cy="74" r="12"/>
-            <use href="#i-pen" x="95" y="67.5" width="13" height="13"/>
-            <text class="wm-lift__txt wm-lift__txt--end" x="85" y="78">Design</text>
-          </g>
-          <g class="wm-lift__step wm-lift__step--2">
-            <line class="wm-lift__stem" x1="160" y1="70" x2="160" y2="52"/>
-            <circle class="wm-lift__node" cx="160" cy="70" r="4"/>
-            <circle class="wm-lift__chip" cx="160" cy="40" r="12"/>
-            <use href="#i-page" x="153.5" y="33.5" width="13" height="13"/>
-            <text class="wm-lift__txt wm-lift__txt--end" x="144" y="44">Content</text>
-          </g>
-          <g class="wm-lift__step wm-lift__step--3">
-            <line class="wm-lift__stem" x1="213.5" y1="37" x2="213.5" y2="66"/>
-            <circle class="wm-lift__node" cx="213.5" cy="37" r="4"/>
-            <circle class="wm-lift__chip" cx="213.5" cy="78" r="12"/>
-            <use href="#i-phone" x="207" y="71.5" width="13" height="13"/>
-            <text class="wm-lift__txt" x="230" y="82">Mobile</text>
-          </g>
-          <circle class="wm-lift__halo" cx="258" cy="22" r="14"/>
-          <circle class="wm-lift__to" cx="258" cy="22" r="7"/>
-        </svg>
+      <!-- The form sits beside the copy on desktop and right under it on
+           phones. Every "Book a Call" / "Apply" button on the page lands
+           here (#start). -->
+      <div class="wm-form-card" id="start">
+        <h3 class="wm-form-card__title">Book a Project Call or Apply for a Homepage Preview</h3>
+        <form id="form-el" novalidate>
+          <div class="wm-fgrid">
+            <div class="wm-field">
+              <label for="f-name">Name</label>
+              <input type="text" id="f-name" name="name" autocomplete="name" required>
+              <span class="wm-err">Please enter your name.</span>
+            </div>
+            <div class="wm-field">
+              <label for="f-business">Business name</label>
+              <input type="text" id="f-business" name="business" autocomplete="organization" required>
+              <span class="wm-err">Please enter your business name.</span>
+            </div>
+            <div class="wm-field">
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
+              <span class="wm-err">Please enter a valid email address.</span>
+            </div>
+            <div class="wm-field">
+              <label for="f-phone">Phone</label>
+              <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+              <span class="wm-err">Please enter your phone number.</span>
+            </div>
+            <div class="wm-field wm-field--full">
+              <label for="f-url">Website URL</label>
+              <input type="url" id="f-url" name="website" autocomplete="url" inputmode="url" autocapitalize="none" required>
+              <span class="wm-err">Please enter your website URL.</span>
+            </div>
+            <div class="wm-field wm-field--full">
+              <label for="f-interest">I'm interested in:</label>
+              <select id="f-interest" name="interest" required>
+                <option value="" selected disabled>Select one</option>
+                <option>Website Design</option>
+                <option>Website &amp; Marketing</option>
+                <option>Marketing Only</option>
+                <option>Try Before You Buy</option>
+              </select>
+              <span class="wm-err">Please choose one.</span>
+            </div>
+            <div class="wm-field wm-field--full">
+              <label for="f-project">Tell us about your project (optional)</label>
+              <textarea id="f-project" name="project"></textarea>
+            </div>
+          </div>
+          <button class="wm-btn wm-btn--solid wm-form-card__submit" type="submit">Request a Project Conversation<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="wm-form-card__ok" id="form-ok" role="status" aria-live="polite">Thank you. We received your request.</p>
+        <p class="wm-form-card__alt">Prefer to choose a time now? <a href="https://www.imageworkscreative.com/start-a-project">Book a Call.</a></p>
       </div>
     </div>
   </section>
@@ -388,64 +402,56 @@
     </div>
   </section>
 
-  <!-- 8 · LET'S TALK -->
-  <section class="wm-band" aria-labelledby="final-title" id="start">
+  <!-- 8 · LET'S TALK (copy and a button up to the form, the rising-curve graphic beside it) -->
+  <section class="wm-band" aria-labelledby="final-title" id="talk">
     <div class="wm-wrap wm-contact wm-reveal">
       <div class="wm-contact__copy">
         <h2 class="wm-sec-title" id="final-title">Let's Talk About Making Your Website <em>and Marketing Better.</em></h2>
         <p class="wm-lead">Have a website that needs work? Planning something new? Not sure which marketing strategies make sense?</p>
         <p class="wm-lead">Tell us a little about your business. We'll discuss what you want to accomplish, where we can help, and whether you might qualify for our Try Before You Buy program.</p>
+        <div class="wm-btn-row">
+          <a class="wm-btn wm-btn--solid" href="#start">Request a Project Conversation<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
 
-      <div class="wm-form-card">
-        <h3 class="wm-form-card__title">Book a Project Call or Apply for a Homepage Preview</h3>
-        <form id="form-el" novalidate>
-          <div class="wm-fgrid">
-            <div class="wm-field">
-              <label for="f-name">Name</label>
-              <input type="text" id="f-name" name="name" autocomplete="name" required>
-              <span class="wm-err">Please enter your name.</span>
-            </div>
-            <div class="wm-field">
-              <label for="f-business">Business name</label>
-              <input type="text" id="f-business" name="business" autocomplete="organization" required>
-              <span class="wm-err">Please enter your business name.</span>
-            </div>
-            <div class="wm-field">
-              <label for="f-email">Email</label>
-              <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
-              <span class="wm-err">Please enter a valid email address.</span>
-            </div>
-            <div class="wm-field">
-              <label for="f-phone">Phone</label>
-              <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required>
-              <span class="wm-err">Please enter your phone number.</span>
-            </div>
-            <div class="wm-field wm-field--full">
-              <label for="f-url">Website URL</label>
-              <input type="url" id="f-url" name="website" autocomplete="url" inputmode="url" autocapitalize="none" required>
-              <span class="wm-err">Please enter your website URL.</span>
-            </div>
-            <div class="wm-field wm-field--full">
-              <label for="f-interest">I'm interested in:</label>
-              <select id="f-interest" name="interest" required>
-                <option value="" selected disabled>Select one</option>
-                <option>Website Design</option>
-                <option>Website &amp; Marketing</option>
-                <option>Marketing Only</option>
-                <option>Try Before You Buy</option>
-              </select>
-              <span class="wm-err">Please choose one.</span>
-            </div>
-            <div class="wm-field wm-field--full">
-              <label for="f-project">Tell us about your project (optional)</label>
-              <textarea id="f-project" name="project"></textarea>
-            </div>
-          </div>
-          <button class="wm-btn wm-btn--solid wm-form-card__submit" type="submit">Request a Project Conversation<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </form>
-        <p class="wm-form-card__ok" id="form-ok" role="status" aria-live="polite">Thank you. We received your request.</p>
-        <p class="wm-form-card__alt">Prefer to choose a time now? <a href="https://www.imageworkscreative.com/start-a-project">Book a Call.</a></p>
+      <!-- The headline in one gesture: your website today, then a lot better.
+           Decorative; the copy carries the meaning. -->
+      <div class="wm-lift wm-lift--contact" aria-hidden="true">
+        <span class="wm-lift__tag wm-lift__tag--site">Your website</span>
+        <span class="wm-lift__tag wm-lift__tag--from">Today</span>
+        <span class="wm-lift__tag wm-lift__tag--to">A lot better</span>
+        <svg class="wm-lift__chart" viewBox="0 0 280 138">
+          <line class="wm-lift__grid" x1="10" y1="40" x2="270" y2="40"/>
+          <line class="wm-lift__grid" x1="10" y1="86" x2="270" y2="86"/>
+          <line class="wm-lift__base" x1="10" y1="132" x2="270" y2="132"/>
+          <path class="wm-lift__flat" d="M22 116 C 110 116, 180 114, 258 112"/>
+          <path class="wm-lift__area" d="M22 116 C 90 116, 120 98, 160 70 S 230 26, 258 22 L 258 132 L 22 132 Z"/>
+          <path class="wm-lift__line" d="M22 116 C 90 116, 120 98, 160 70 S 230 26, 258 22"/>
+          <circle class="wm-lift__from" cx="22" cy="116" r="6"/>
+          <g class="wm-lift__step wm-lift__step--1">
+            <line class="wm-lift__stem" x1="101.5" y1="103.5" x2="101.5" y2="86"/>
+            <circle class="wm-lift__node" cx="101.5" cy="103.5" r="4"/>
+            <circle class="wm-lift__chip" cx="101.5" cy="74" r="12"/>
+            <use href="#i-pen" x="95" y="67.5" width="13" height="13"/>
+            <text class="wm-lift__txt wm-lift__txt--end" x="85" y="78">Design</text>
+          </g>
+          <g class="wm-lift__step wm-lift__step--2">
+            <line class="wm-lift__stem" x1="160" y1="70" x2="160" y2="52"/>
+            <circle class="wm-lift__node" cx="160" cy="70" r="4"/>
+            <circle class="wm-lift__chip" cx="160" cy="40" r="12"/>
+            <use href="#i-page" x="153.5" y="33.5" width="13" height="13"/>
+            <text class="wm-lift__txt wm-lift__txt--end" x="144" y="44">Content</text>
+          </g>
+          <g class="wm-lift__step wm-lift__step--3">
+            <line class="wm-lift__stem" x1="213.5" y1="37" x2="213.5" y2="66"/>
+            <circle class="wm-lift__node" cx="213.5" cy="37" r="4"/>
+            <circle class="wm-lift__chip" cx="213.5" cy="78" r="12"/>
+            <use href="#i-phone" x="207" y="71.5" width="13" height="13"/>
+            <text class="wm-lift__txt" x="230" y="82">Mobile</text>
+          </g>
+          <circle class="wm-lift__halo" cx="258" cy="22" r="14"/>
+          <circle class="wm-lift__to" cx="258" cy="22" r="7"/>
+        </svg>
       </div>
     </div>
   </section>

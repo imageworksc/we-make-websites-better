@@ -89,6 +89,28 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   align-items: center;
 }
 
+/* the hero with the form: copy on the left, the form card on the right */
+.wm-hero-grid--form {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: clamp(32px, 4.5vw, 64px);
+}
+
+.wm-hero-grid--form .wm-form-card { padding: clamp(22px, 2.6vw, 32px); }
+
+.wm-hero-grid--form .wm-form-card__title { margin-bottom: 18px; font-size: 20px; }
+
+/* a little more compact in the hero, so the band stays close to one screen */
+.wm-hero-grid--form .wm-field { margin-bottom: 12px; }
+
+.wm-hero-grid--form .wm-field :is(input, select) { min-height: 44px; padding-block: 9px; }
+
+.wm-hero-grid--form .wm-field textarea { min-height: 76px; }
+
+.wm-hero-grid--form .wm-form-card__alt { margin-top: 12px; }
+
+/* in Let's Talk the graphic sits beside the copy, centred on it */
+.wm-lift--contact { justify-self: center; }
+
 /* the hero graphic: one upward curve from today to a lot better, floating
    free on the hero washes (no card), its three words as tags. */
 .wm-lift {
@@ -200,16 +222,19 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   50% { transform: translateY(-10px); }
 }
 
-/* the line draws itself once on load */
+/* the line draws itself once, when its section scrolls into view (script.js
+   marks the section .is-revealed). The hidden start state is set only while
+   that script runs (data-anim), so without it the chart simply shows whole. */
 @media (prefers-reduced-motion: no-preference) {
-  .wm-lift__line { stroke-dasharray: 320; stroke-dashoffset: 320; animation: wm-lift-draw 1.4s .5s var(--wm-ease) forwards; }
-  .wm-lift__halo,
-  .wm-lift__to { opacity: 0; animation: wm-lift-pop .4s 1.7s var(--wm-ease) forwards; }
-  .wm-lift__step { opacity: 0; animation: wm-lift-pop .45s var(--wm-ease) forwards; }
-  .wm-lift__step--1 { animation-delay: 1s; }
-  .wm-lift__step--2 { animation-delay: 1.25s; }
-  .wm-lift__step--3 { animation-delay: 1.5s; }
-  .wm-lift__halo { animation-name: wm-lift-halo; }
+  [data-anim="on"] .wm-lift__line { stroke-dasharray: 320; stroke-dashoffset: 320; }
+  [data-anim="on"] :is(.wm-lift__halo, .wm-lift__to, .wm-lift__step) { opacity: 0; }
+  .is-revealed .wm-lift__line { animation: wm-lift-draw 1.4s .3s var(--wm-ease) forwards; }
+  .is-revealed :is(.wm-lift__halo, .wm-lift__to) { animation: wm-lift-pop .4s 1.5s var(--wm-ease) forwards; }
+  .is-revealed .wm-lift__halo { animation-name: wm-lift-halo; }
+  .is-revealed .wm-lift__step { animation: wm-lift-pop .45s var(--wm-ease) forwards; }
+  .is-revealed .wm-lift__step--1 { animation-delay: .8s; }
+  .is-revealed .wm-lift__step--2 { animation-delay: 1.05s; }
+  .is-revealed .wm-lift__step--3 { animation-delay: 1.3s; }
 }
 
 @keyframes wm-lift-draw { to { stroke-dashoffset: 0; } }
@@ -748,7 +773,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   gap: clamp(36px, 5vw, 76px);
-  align-items: start;
+  align-items: center;
 }
 
 .wm-contact__copy { display: flex; flex-direction: column; gap: 16px; }
@@ -876,6 +901,12 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 /* 11. Breakpoints (widest first)
    -------------------------------------------------------------------------- */
 
+/* the hero stacks before the form squeezes the two-line title */
+@media (max-width: 1199px) {
+  .wm-hero-grid--form { grid-template-columns: minmax(0, 1fr); }
+  .wm-hero-grid--form .wm-form-card { width: 100%; max-width: 640px; }
+}
+
 @media (max-width: 1000px) {
   #wm-main .wm-svc li { grid-template-columns: 40px minmax(0, 240px) minmax(0, 1fr); gap: 0 20px; }
   .wm-feat-list { max-width: 100%; }
@@ -885,7 +916,8 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 @media (max-width: 900px) {
   .wm-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .wm-lift { justify-self: start; }
+  .wm-lift,
+  .wm-lift--contact { justify-self: start; }
   .wm-br-d { display: none; }
 }
 
