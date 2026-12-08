@@ -757,8 +757,8 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   padding: 34px 0 0;
 }
 
-@media (min-width: 1001px) { .wm-lift { zoom: 1.2; } }
-@media (min-width: 1200px) { .wm-lift { zoom: 1.45; } }
+@media (min-width: 1001px) { .wm-lift { zoom: 1.1; } }
+@media (min-width: 1200px) { .wm-lift { zoom: 1.2; } }
 
 .wm-lift__chart { display: block; width: 100%; height: auto; overflow: visible; }
 
