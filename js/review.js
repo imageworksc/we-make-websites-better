@@ -2,7 +2,8 @@
    Review only: container widths
    Sections marked data-wm-review get a small control (‹ width ›) that cycles
    their container through the widths below, so the team can compare them
-   on the live page. It only swaps a class on the section's .wm-wrap; the
+   on the live page. The container is a centred column; the copy inside is
+   left-aligned and fills it. It only swaps a class on the section's .wm-wrap; the
    widths themselves are in page.css (section 14).
 
    Temporary: remove this file, its <script> tag, the data-wm-review
@@ -12,8 +13,9 @@
 (() => {
   'use strict';
 
-  // content widths in px; the first is the page's current container
-  const WIDTHS = [1100, 960, 840, 720];
+  // column widths in px, widest first. The column is centred on the page;
+  // 660 is the old 60% text measure.
+  const WIDTHS = [960, 840, 720, 660];
 
   const sections = document.querySelectorAll('[data-wm-review]');
 
@@ -51,7 +53,7 @@
       const width = WIDTHS[index];
       WIDTHS.forEach((w) => wrap.classList.remove(`wm-w-${w}`));
       wrap.classList.add(`wm-w-${width}`);
-      label.innerHTML = `<b>${width}px</b>${index === 0 ? ' (current)' : ''} <span>${index + 1}/${WIDTHS.length}</span>`;
+      label.innerHTML = `<b>${width}px</b>${width === 660 ? ' (60%)' : ''} <span>${index + 1}/${WIDTHS.length}</span>`;
     };
 
     prev.addEventListener('click', () => {

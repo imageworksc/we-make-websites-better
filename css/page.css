@@ -984,16 +984,21 @@ html:has(#wm-main) { scroll-behavior: smooth; }
    --------------------------------------------------------------------------
    js/review.js adds a ‹ width › control to the sections marked
    data-wm-review and swaps one of these classes on their container. Each
-   class gives the content that width, plus the usual side gutters. Remove
+   class gives the centred column that width, plus the usual side gutters. Remove
    this section, js/review.js and the data-wm-review attributes once a width
    is chosen. */
 
 [data-wm-review] { position: relative; }
 
-.wm-wrap.wm-w-1100 { max-width: calc(1100px + 2 * var(--wm-gutter)); }
 .wm-wrap.wm-w-960 { max-width: calc(960px + 2 * var(--wm-gutter)); }
 .wm-wrap.wm-w-840 { max-width: calc(840px + 2 * var(--wm-gutter)); }
 .wm-wrap.wm-w-720 { max-width: calc(720px + 2 * var(--wm-gutter)); }
+.wm-wrap.wm-w-660 { max-width: calc(660px + 2 * var(--wm-gutter)); }
+
+/* inside these sections the column is the measure: the copy, the lists and
+   the steps fill the chosen width instead of stopping at 60% on the left.
+   Text stays left-aligned; the column itself is centred (margin auto). */
+#wm-main [data-wm-review] :is(p, h2, h3, h4, ul, ol, .wm-slim-head, .wm-tbl__end) { max-width: none; }
 
 .wm-review {
   position: absolute;
