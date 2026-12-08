@@ -736,8 +736,8 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-contact {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  gap: clamp(36px, 5vw, 76px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
   align-items: center;
 }
 
@@ -746,15 +746,19 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 .wm-contact__copy .wm-sec-title { margin: 0; }
 
 /* the rising-curve graphic: one upward curve from today to a lot better,
-   free of any card, its three words as tags. Aligned to the right of the
-   copy. */
+   free of any card, its three words as tags. Centred in its column, next to
+   the copy. It is drawn at 340px and scaled up as a whole (zoom) where
+   there is room, so the tags keep their places on the curve. */
 .wm-lift {
   position: relative;
-  justify-self: end;
+  justify-self: center;
   width: 100%;
   max-width: 340px;
   padding: 34px 0 0;
 }
+
+@media (min-width: 1001px) { .wm-lift { zoom: 1.2; } }
+@media (min-width: 1200px) { .wm-lift { zoom: 1.45; } }
 
 .wm-lift__chart { display: block; width: 100%; height: auto; overflow: visible; }
 
