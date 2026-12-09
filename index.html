@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#143c66">
 <link rel="stylesheet" href="css/styles.css?v=33">
 <link rel="stylesheet" href="css/chrome.css?v=30">
-<link rel="stylesheet" href="css/page.css?v=79">
+<link rel="stylesheet" href="css/page.css?v=80">
 </head>
 <body>
 <a class="wm-skip-to-content" href="#wm-main">Skip to content</a>
@@ -93,6 +93,9 @@
       <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.6 15 8.2l5.6 1.8-5.6 1.8-1.8 5.6-1.8-5.6L5.8 10l5.6-1.8z"/><path d="M6 16.4 6.8 18.8l2.4.8-2.4.8L6 22.8l-.8-2.4-2.4-.8 2.4-.8z"/></g></symbol>
       <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 9-9c0 2-1.6 2.6-3 2.6h-1.4a2 2 0 0 0-1.3 3.5 1.8 1.8 0 0 1-1.2 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="10" r="1.1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="10" r="1.1" fill="currentColor"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></g></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></g></symbol>
     </defs>
   </svg>
 
@@ -317,21 +320,54 @@
     </div>
   </section>
 
-  <!-- 6 · WEBSITE WORTH MARKETING (the argument, then Website Evolution
-       and its link) -->
+  <!-- 6 · WEBSITE WORTH MARKETING (the argument with the ways people find
+       you flowing into the website, the marketing worth choosing, then
+       Website Evolution on a month-by-month rail and its link) -->
   <section class="wm-band wm-band--tint" aria-labelledby="marketing-title" id="marketing">
     <div class="wm-wrap wm-wrap--read wm-reveal">
       <div class="wm-slim-head">
         <h2 class="wm-sec-title" id="marketing-title">Build a Website Worth Marketing.<br class="wm-br-d"> <em>Then Get the Word Out.</em></h2>
         <p class="wm-lead">We believe a strong brand and website should come before a major investment in marketing.</p>
         <p class="wm-lead"><strong>Why?</strong> However people find you (Google, an ad, social media, or an AI recommendation), they'll likely visit your website before deciding. What they see when they arrive matters.</p>
-        <p class="wm-lead">When you're ready, we'll help you choose the marketing that's worth it: <strong>Google &amp; AI search, Google Maps, ads, and social.</strong></p>
+      </div>
+
+      <!-- The paragraph above in one picture: every way in ends on the
+           website. Decorative; the copy carries the meaning. -->
+      <div class="wm-flow" aria-hidden="true">
+        <ul class="wm-flow__src">
+          <li><svg><use href="#i-search"/></svg>Google</li>
+          <li><svg><use href="#i-target"/></svg>An ad</li>
+          <li><svg><use href="#i-chat"/></svg>Social media</li>
+          <li><svg><use href="#i-spark"/></svg>An AI recommendation</li>
+        </ul>
+        <svg class="wm-flow__lines" viewBox="0 0 120 196" preserveAspectRatio="none"><path d="M0 20 C 64 20, 56 98, 120 98"/><path d="M0 72 C 64 72, 56 98, 120 98"/><path d="M0 124 C 64 124, 56 98, 120 98"/><path d="M0 176 C 64 176, 56 98, 120 98"/></svg>
+        <div class="wm-flow__to">
+          <span class="wm-flow__node"><svg><use href="#i-page"/></svg></span>
+          <b>Your website</b>
+          <span>What they see when they arrive matters.</span>
+        </div>
+      </div>
+
+      <div class="wm-mk-pick">
+        <p class="wm-lead">When you're ready, we'll help you choose the marketing that's worth it:</p>
+        <ul class="wm-mk-chips">
+          <li><svg aria-hidden="true"><use href="#i-search"/></svg>Google &amp; AI search</li>
+          <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</li>
+          <li><svg aria-hidden="true"><use href="#i-target"/></svg>Ads</li>
+          <li><svg aria-hidden="true"><use href="#i-chat"/></svg>Social</li>
+        </ul>
       </div>
 
       <div class="wm-evo">
         <h3 class="wm-evo__title">Website Evolution</h3>
         <p class="wm-evo__kicker">Launch is the start, not the finish.</p>
         <p>Whether we built you a homepage, a handful of pages, or the whole site, those pages need to keep moving — new pages added, headlines and labels sharpened, imagery improved, conversion paths tightened. We work on a specific piece every month so the site gets better over time instead of quietly going stale.</p>
+        <ol class="wm-evo__rail" aria-label="A specific piece every month">
+          <li><b>New pages</b>added</li>
+          <li><b>Headlines &amp; labels</b>sharpened</li>
+          <li><b>Imagery</b>improved</li>
+          <li><b>Conversion paths</b>tightened</li>
+        </ol>
         <a class="wm-btn wm-btn--solid" href="https://www.imageworkscreative.com/web-design-services/website-evolution-plan">See how Website Evolution works<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
