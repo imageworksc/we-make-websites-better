@@ -542,9 +542,9 @@ html:has(#wm-main) { scroll-padding-top: calc(var(--wm-nav-h) + 16px); }
     .wm-hero h1 .wm-accent {
       display: inline-block;
       animation: wm-hero-in .8s var(--wm-ease) .34s backwards;
-    
-    
-    
+
+
+
     }
   }
 }
@@ -573,15 +573,12 @@ html:has(#wm-main) { scroll-padding-top: calc(var(--wm-nav-h) + 16px); }
 
 @media (prefers-reduced-motion: reduce) {
   :where(.wm-scope) *,
-:where(.wm-scope) *::before,
-:where(.wm-scope) *::after {
+  :where(.wm-scope) *::before,
+  :where(.wm-scope) *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
-  
-  
-  
   }
   [data-anim="on"] .wm-reveal { opacity: 1; transform: none; }
 }

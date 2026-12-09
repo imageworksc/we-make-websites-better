@@ -6,19 +6,19 @@
    Sections follow the page, top to bottom:
      0. Running inside Drupal
      1. Base and text measure
-     2. Hero (copy and the call card)
-     3. Prefer to Write (the project form)
-     4. Slim sections (shared head and closing row)
-     5. Your Business Deserves
-     6. AI Is a Great Tool
-     7. Try Before You Buy
-     8. Website Worth Marketing
-     9. Nearly 30 Years
-    10. Let's Talk (copy and the rising-curve graphic)
-    11. Call bar (phones)
-    12. Breakpoints (widest first)
-    13. Large screens (QHD, 4K, 5K)
-    14. Reading column
+     2. Reading column (the 720px column of the reading sections)
+     3. Hero (copy and the call card)
+     4. Prefer to Write (the project form)
+     5. Slim sections (shared head and closing row)
+     6. Your Business Deserves
+     7. AI Is a Great Tool
+     8. Try Before You Buy
+     9. Website Worth Marketing
+    10. Nearly 30 Years
+    11. Let's Talk (copy and the rising-curve graphic)
+    12. Call bar (phones)
+    13. Breakpoints (widest first)
+    14. Large screens (QHD, 4K, 5K)
    ========================================================================== */
 
 /* 0. Running inside Drupal
@@ -75,7 +75,19 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   max-width: min(var(--wm-text-60), 100%);
 }
 
-/* 2. Hero
+/* 2. Reading column
+   --------------------------------------------------------------------------
+   Sections that are only reading (no graphic, no form) sit in a centred
+   720px column; the copy is left-aligned and runs the column's full width
+   instead of the 60% measure. 840px is the wider option if a section ever
+   needs it. */
+
+.wm-wrap.wm-wrap--read { max-width: calc(720px + 2 * var(--wm-gutter)); }
+
+#wm-main .wm-wrap--read :is(p, h2, h3, h4, ul, ol, .wm-slim-head, .wm-tbl__end) { max-width: none; }
+
+
+/* 3. Hero
    -------------------------------------------------------------------------- */
 
 .wm-hero h1 { text-wrap: nowrap; }
@@ -141,7 +153,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 .wm-call-card__alt a { color: var(--wm-blue); font-weight: 700; }
 
 
-/* 3. Prefer to Write
+/* 4. Prefer to Write
    --------------------------------------------------------------------------
    Band 2: the project form open on the band, no container, in the reading
    column under its title. */
@@ -277,7 +289,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-form.is-sent .wm-form__ok { display: block; }
 
-/* 4. Slim sections
+/* 5. Slim sections
    --------------------------------------------------------------------------
    Shorter bands, the title stacked over its paragraph, and a closing row. */
 
@@ -328,7 +340,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 .wm-slim-foot--stack > p { flex: none; }
 
 
-/* 5. Your Business Deserves
+/* 6. Your Business Deserves
    --------------------------------------------------------------------------
    The five improvements as a list in two columns, split by hairlines. */
 
@@ -359,7 +371,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-feat-list svg { flex: none; width: 20px; height: 20px; color: var(--wm-green-ink); }
 
-/* 6. AI Is a Great Tool
+/* 7. AI Is a Great Tool
    --------------------------------------------------------------------------
    AI and the team one under the other, no card: an icon on the left of
    each, the label over the text beside it, a line joining the two icons
@@ -442,7 +454,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 /* the cross level with the first line */
 .wm-nos svg { flex: none; width: 14px; height: 14px; margin-top: 3px; color: var(--wm-danger-ink); }
 
-/* 7. Try Before You Buy
+/* 8. Try Before You Buy
    --------------------------------------------------------------------------
    One column: the offer, the six steps on a vertical numbered rail at text
    width, then the result and the call. */
@@ -690,7 +702,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   color: var(--wm-green-ink);
 }
 
-/* 8. Website Worth Marketing
+/* 9. Website Worth Marketing
    --------------------------------------------------------------------------
    One column: the argument with a flow from the four ways people find you
    into the website, the marketing worth choosing as icon tags, then Website
@@ -882,7 +894,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 .wm-evo__rail b { font-size: 15.5px; font-weight: 800; color: var(--wm-navy); }
 
 
-/* 9. Nearly 30 Years
+/* 10. Nearly 30 Years
    --------------------------------------------------------------------------
    The three "No" lines sit under the copy, unboxed, and the 1997 card is
    centred against the whole left column. */
@@ -926,7 +938,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   color: #ff8a80;
 }
 
-/* 10. Let's Talk
+/* 11. Let's Talk
    --------------------------------------------------------------------------
    The closing copy with a button up to the form, and the rising-curve
    graphic beside it. The curve draws itself when the section scrolls in. */
@@ -1080,7 +1092,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 @keyframes wm-lift-halo { to { opacity: .18; } }
 
 
-/* 11. Call bar (phones)
+/* 12. Call bar (phones)
    --------------------------------------------------------------------------
    A Book a Call bar, hidden while the hero card or the form is on screen
    (page.js). */
@@ -1103,7 +1115,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-mbar .wm-btn { width: 100%; }
 
-/* 12. Breakpoints (widest first)
+/* 13. Breakpoints (widest first)
    -------------------------------------------------------------------------- */
 
 /* the hero stacks before the call card squeezes the two-line title */
@@ -1163,7 +1175,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   .wm-feat-list li:nth-child(2) { border-top: 0; }
 }
 
-/* 13. Large screens
+/* 14. Large screens
    --------------------------------------------------------------------------
    Scale the whole layout, header and footer included, so it keeps its
    proportions on QHD, 4K (3840px) and 5K (5120px) displays instead of
@@ -1184,15 +1196,3 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 @media (min-width: 4400px) {
   html:has(#wm-main) { zoom: 2.4; }
 }
-
-
-/* 14. Reading column
-   --------------------------------------------------------------------------
-   Sections that are only reading (no graphic, no form) sit in a centred
-   720px column; the copy is left-aligned and runs the column's full width
-   instead of the 60% measure. 840px is the wider option if a section ever
-   needs it. */
-
-.wm-wrap.wm-wrap--read { max-width: calc(720px + 2 * var(--wm-gutter)); }
-
-#wm-main .wm-wrap--read :is(p, h2, h3, h4, ul, ol, .wm-slim-head, .wm-tbl__end) { max-width: none; }
