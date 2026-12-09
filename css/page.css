@@ -6,7 +6,7 @@
    Sections follow the page, top to bottom:
      0. Running inside Drupal
      1. Base and text measure
-     2. Reading column (the 720px column of the reading sections)
+     2. Reading column (the 840px column of the reading sections)
      3. Hero (copy and the call card)
      4. Prefer to Write (the project form)
      5. Slim sections (shared head and closing row)
@@ -77,12 +77,11 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 /* 2. Reading column
    --------------------------------------------------------------------------
-   Sections that are only reading (no graphic, no form) sit in a centred
-   720px column; the copy is left-aligned and runs the column's full width
-   instead of the 60% measure. 840px is the wider option if a section ever
-   needs it. */
+   The reading sections (and the form) sit in a centred 840px column; the
+   copy is left-aligned and runs the column's full width instead of the 60%
+   measure. */
 
-.wm-wrap.wm-wrap--read { max-width: calc(720px + 2 * var(--wm-gutter)); }
+.wm-wrap.wm-wrap--read { max-width: calc(840px + 2 * var(--wm-gutter)); }
 
 #wm-main .wm-wrap--read :is(p, h2, h3, h4, ul, ol, .wm-slim-head, .wm-tbl__end) { max-width: none; }
 
