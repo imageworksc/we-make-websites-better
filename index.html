@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#143c66">
 <link rel="stylesheet" href="css/styles.css?v=33">
 <link rel="stylesheet" href="css/chrome.css?v=30">
-<link rel="stylesheet" href="css/page.css?v=78">
+<link rel="stylesheet" href="css/page.css?v=79">
 </head>
 <body>
 <a class="wm-skip-to-content" href="#wm-main">Skip to content</a>
@@ -84,6 +84,7 @@
       <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></g></symbol>
       <symbol id="i-x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polyline points="12 5 19 12 12 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></g></symbol>
       <symbol id="i-page" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 3H6.8A1.8 1.8 0 0 0 5 4.8v14.4A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.8-1.8V8.4z"/><path d="M13.6 3v5.4H19"/><path d="M8.4 13h7.2M8.4 16.6h4.8"/></g></symbol>
       <symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z"/></g></symbol>
@@ -234,7 +235,8 @@
   </section>
 
   <!-- 5 · TRY BEFORE YOU BUY (one column: the offer, the six steps as a
-       numbered list, then the result and the call) -->
+       numbered list of accordions, one open at a time, step 6 open to start;
+       then the result and the call) -->
   <section class="wm-band wm-band--slim" aria-labelledby="tbyb-title" id="tbyb">
     <div class="wm-wrap wm-wrap--read wm-tbl wm-reveal">
       <div class="wm-slim-head">
@@ -245,52 +247,63 @@
       <ol class="wm-tbl__list">
         <li>
           <span class="wm-tbl__n">1</span>
-          <div>
-            <h3>We qualify each project.</h3>
-            <p>We take on serious businesses that are a good fit for our team. Your website is your brand. It's where customers form their opinion of you, so it's worth investing in. You should have a minimum budget of <strong>at least $5,000</strong>. We agree on the project and pricing up front.</p>
-          </div>
+          <details class="wm-tbl__item" name="wm-tbl">
+            <summary><h3>We qualify each project.</h3><svg class="wm-tbl__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="wm-tbl__a">
+              <p>We take on serious businesses that are a good fit for our team. Your website is your brand. It's where customers form their opinion of you, so it's worth investing in. You should have a minimum budget of <strong>at least $5,000</strong>. We agree on the project and pricing up front.</p>
+            </div>
+          </details>
         </li>
         <li>
           <span class="wm-tbl__n">2</span>
-          <div>
-            <h3>We learn your business.</h3>
-            <p>We learn your business and your industry from the outside looking in. When you're inside a business, it's hard to see it the way a customer does, so that's the view we bring. It's also why we work across many industries instead of specializing in just one.</p>
-          </div>
+          <details class="wm-tbl__item" name="wm-tbl">
+            <summary><h3>We learn your business.</h3><svg class="wm-tbl__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="wm-tbl__a">
+              <p>We learn your business and your industry from the outside looking in. When you're inside a business, it's hard to see it the way a customer does, so that's the view we bring. It's also why we work across many industries instead of specializing in just one.</p>
+            </div>
+          </details>
         </li>
         <li>
           <span class="wm-tbl__n">3</span>
-          <div>
-            <h3>We write compelling, intent-based content and navigation.</h3>
-            <p>It speaks to your customers first, and it's structured to rank in AI Search and Google.</p>
-          </div>
+          <details class="wm-tbl__item" name="wm-tbl">
+            <summary><h3>We write compelling, intent-based content and navigation.</h3><svg class="wm-tbl__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="wm-tbl__a">
+              <p>It speaks to your customers first, and it's structured to rank in AI Search and Google.</p>
+            </div>
+          </details>
         </li>
         <li>
           <span class="wm-tbl__n">4</span>
-          <div>
-            <h3>We build the wireframe.</h3>
-            <p>We use our advanced AI tools and our own homepage standards: what content belongs on a homepage, what doesn't, and the order it should go in.</p>
-          </div>
+          <details class="wm-tbl__item" name="wm-tbl">
+            <summary><h3>We build the wireframe.</h3><svg class="wm-tbl__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="wm-tbl__a">
+              <p>We use our advanced AI tools and our own homepage standards: what content belongs on a homepage, what doesn't, and the order it should go in.</p>
+            </div>
+          </details>
         </li>
         <li class="wm-tbl__key">
           <span class="wm-tbl__n">5</span>
-          <div>
-            <h3>We add the custom design layer.</h3>
-            <p>Once the wireframe is right, creative direction and art direction add the layer that makes it yours.</p>
-            <ul class="wm-tbl__sub">
-              <li>The homepage design, the menu, and the way it looks and feels</li>
-              <li>Every band and every detail, shaped into one brand experience</li>
-              <li>Your own custom design system. Not a theme, not a template, not an AI-generated layout.</li>
-            </ul>
-            <p class="wm-tbl__close">AI makes the first draft fast. Art direction makes it great, and makes it yours.</p>
-          </div>
+          <details class="wm-tbl__item" name="wm-tbl">
+            <summary><h3>We add the custom design layer.</h3><svg class="wm-tbl__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="wm-tbl__a">
+              <p>Once the wireframe is right, creative direction and art direction add the layer that makes it yours.</p>
+              <ul class="wm-tbl__sub">
+                <li>The homepage design, the menu, and the way it looks and feels</li>
+                <li>Every band and every detail, shaped into one brand experience</li>
+                <li>Your own custom design system. Not a theme, not a template, not an AI-generated layout.</li>
+              </ul>
+              <p class="wm-tbl__close">AI makes the first draft fast. Art direction makes it great, and makes it yours.</p>
+            </div>
+          </details>
         </li>
         <li>
           <span class="wm-tbl__n">6</span>
-          <div>
-            <p class="wm-tbl__tag">Try Before You Buy</p>
-            <h3>We present it. You decide.</h3>
-            <p>If you love the work, you move forward with the agreed purchase. If you don't, you can decline.</p>
-          </div>
+          <details class="wm-tbl__item" name="wm-tbl" open>
+            <summary><span class="wm-tbl__tag">Try Before You Buy</span><h3>We present it. You decide.</h3><svg class="wm-tbl__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="wm-tbl__a">
+              <p>If you love the work, you move forward with the agreed purchase. If you don't, you can decline.</p>
+            </div>
+          </details>
         </li>
       </ol>
 

@@ -436,7 +436,9 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 /* The six steps on a vertical rail, after the Facelift page's "How It
    Works": a numbered circle per step, one line joining them from the first
-   to the last, and the circle filling in on hover. */
+   to the last. Each step is an accordion (<details>, one open at a time via
+   its shared name); step 6 starts open. The open step's circle turns
+   green. */
 .wm-tbl__list {
   --wm-num: 48px;
   list-style: none;
@@ -450,7 +452,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   grid-template-columns: var(--wm-num) minmax(0, 1fr);
   gap: 22px;
   align-items: start;
-  padding: 0 0 30px;
+  padding: 0 0 24px;
 }
 
 .wm-tbl__list > li:last-child { padding-bottom: 0; }
@@ -487,7 +489,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
               color .35s var(--wm-ease), transform .35s var(--wm-ease);
 }
 
-.wm-tbl__list > li:first-child .wm-tbl__n { border-color: var(--wm-green); }
+.wm-tbl__list > li:has(> details[open]) .wm-tbl__n { border-color: var(--wm-green); }
 
 .wm-tbl__list > li:hover .wm-tbl__n {
   border-color: var(--wm-navy);
@@ -496,11 +498,52 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   transform: scale(1.06);
 }
 
-/* the copy sits level with the middle of its circle */
-.wm-tbl__list > li > div { padding-top: 12px; }
+/* the title sits level with the middle of its circle */
+.wm-tbl__item { padding-top: 12px; }
+
+/* the title row is the button: title on the left, chevron on the right */
+.wm-tbl__item > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  align-items: center;
+  column-gap: 16px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--wm-r);
+}
+
+.wm-tbl__item > summary::-webkit-details-marker { display: none; }
+
+.wm-tbl__item > summary:focus-visible { outline: none; box-shadow: var(--wm-ring); }
+
+.wm-tbl__item > summary > :not(.wm-tbl__chev) { grid-column: 1; }
+
+.wm-tbl__chev {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 20px;
+  height: 20px;
+  color: var(--wm-blue);
+  transition: transform .3s var(--wm-ease), color .3s var(--wm-ease);
+}
+
+.wm-tbl__item[open] > summary .wm-tbl__chev { transform: rotate(180deg); }
+
+#wm-main .wm-tbl__item > summary:hover h3,
+.wm-tbl__item > summary:hover .wm-tbl__chev { color: var(--wm-green-ink); }
+
+/* the answer fades in under its title */
+.wm-tbl__a { padding-top: 6px; }
+
+.wm-tbl__item[open] > .wm-tbl__a { animation: wm-tbl-open .35s var(--wm-ease); }
+
+@keyframes wm-tbl-open {
+  from { opacity: 0; transform: translateY(-4px); }
+}
 
 #wm-main .wm-tbl__list h3 {
-  margin: 0 0 4px;
+  margin: 0;
+  transition: color .3s var(--wm-ease);
   font-size: 17px;
   font-weight: 800;
   line-height: 1.35;
@@ -570,6 +613,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 /* Step 6 is the offer itself: its name as a small green tag over the title */
 #wm-main .wm-tbl__list .wm-tbl__tag {
   display: inline-block;
+  justify-self: start;
   margin: 0 0 8px;
   padding: 4px 10px;
   border-radius: 999px;
