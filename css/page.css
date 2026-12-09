@@ -1055,7 +1055,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 /* the hero stacks before the call card squeezes the two-line title */
 @media (max-width: 1199px) {
   .wm-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .wm-call { max-width: 480px; }
+  .wm-call-card { max-width: 480px; }
 }
 
 @media (max-width: 1000px) {
