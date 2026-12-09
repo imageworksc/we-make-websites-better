@@ -92,8 +92,8 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 }
 
 /* the first step: one call, booked on the calendar. Open on the hero, no
-   card: a label, the title, a glimpse of the scheduler the button opens
-   between two hairlines, the button, and the link to write instead. */
+   card: a label, the title and its line, the button, and the link to write
+   instead. */
 .wm-call {
   display: flex;
   flex-direction: column;
@@ -123,45 +123,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   color: var(--wm-navy);
 }
 
-#wm-main .wm-call__text { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--wm-muted); }
-
-/* the scheduler glimpse: a week, then three times, one of each picked */
-.wm-call__cal {
-  align-self: stretch;
-  display: grid;
-  gap: 10px;
-  margin: 18px 0 22px;
-  padding: 16px 0;
-  border-block: 1px solid rgba(20, 60, 102, .12);
-}
-
-.wm-call__days,
-.wm-call__slots {
-  display: grid;
-  gap: 6px;
-}
-
-.wm-call__days { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-
-.wm-call__slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-.wm-call__cal span {
-  display: grid;
-  place-items: center;
-  height: 30px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--wm-muted);
-}
-
-.wm-call__slots span { box-shadow: inset 0 0 0 1px rgba(20, 60, 102, .2); color: var(--wm-navy); }
-
-.wm-call__cal .wm-call__pick {
-  background: var(--wm-green);
-  box-shadow: none;
-  color: var(--wm-white);
-}
+#wm-main .wm-call__text { margin: 0 0 22px; font-size: 15.5px; line-height: 1.6; color: var(--wm-muted); }
 
 .wm-call .wm-btn { width: 100%; }
 
@@ -1070,7 +1032,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 /* 11. Call bar (phones)
    --------------------------------------------------------------------------
-   A Book a Call bar, hidden while the hero card or the form is on screen
+   A Book a Call bar, hidden while the hero call or the form is on screen
    (page.js). */
 
 .wm-mbar {

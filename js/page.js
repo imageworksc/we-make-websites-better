@@ -1,7 +1,7 @@
 /* ==========================================================================
    We Make Websites Better · page script
    1. Form: preselected interest, validation, sent state
-   2. Call bar (phones): hidden while the hero card or the form is on screen
+   2. Call bar (phones): hidden while the hero call or the form is on screen
    script.js (AI Website Design) runs the reveals; chrome.js runs the nav.
    ========================================================================== */
 
