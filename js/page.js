@@ -1,7 +1,7 @@
 /* ==========================================================================
    We Make Websites Better · page script
    1. Form: preselected interest, validation, sent state
-   2. Phone call bar: shown only between the hero and the form
+   2. Call bar (phones): hidden while the hero card or the form is on screen
    script.js (AI Website Design) runs the reveals; chrome.js runs the nav.
    ========================================================================== */
 
@@ -62,11 +62,11 @@
     });
   }
 
-  /* 2. Phone call bar
+  /* 2. Call bar (phones)
      ------------------------------------------------------------------------ */
   const bar = document.getElementById('mbar');
   const heroButtons = document.getElementById('hero-cta');
-  const contact = document.getElementById('start');
+  const contact = document.getElementById('project-form');
 
   if (bar && heroButtons && contact && 'IntersectionObserver' in window) {
     let heroVisible = true;

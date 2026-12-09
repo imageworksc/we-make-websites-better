@@ -6,17 +6,16 @@
    Sections follow the page, top to bottom:
      0. Running inside Drupal
      1. Base and text measure
-     2. Hero (copy and the form)
-     3. Slim sections (shared head and closing row)
-        How We Use AI (card)
-     4. Your Business Deserves
-     5. AI Is a Great Tool
-     6. Try Before You Buy
-     7. Website Worth Marketing
-     8. Nearly 30 Years
-     9. Form card (in the hero)
+     2. Hero (copy and the call card)
+     3. Prefer to Write (the project form)
+     4. Slim sections (shared head and closing row)
+     5. Your Business Deserves
+     6. AI Is a Great Tool
+     7. Try Before You Buy
+     8. Website Worth Marketing
+     9. Nearly 30 Years
     10. Let's Talk (copy and the rising-curve graphic)
-    11. Phone call bar
+    11. Call bar (phones)
     12. Breakpoints (widest first)
     13. Large screens (QHD, 4K, 5K)
     14. Reading column
@@ -83,31 +82,155 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-hero .wm-hero-sub { max-width: 60ch; }
 
-/* copy on the left, the form card on the right (it stacks under the copy
+/* copy on the left, the call card on the right (it stacks under the copy
    below 1200px, see Breakpoints) */
 .wm-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
   gap: clamp(32px, 4.5vw, 64px);
   align-items: center;
 }
 
-/* the form a little more compact in the hero, so the band stays close to
-   one screen */
-.wm-hero-grid .wm-form-card { padding: clamp(22px, 2.6vw, 32px); }
+/* the first step: one call, booked on the calendar. Writing instead is the
+   link under the button, down to the form. */
+.wm-call-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 2.8vw, 34px);
+  background: var(--wm-white);
+  border-radius: var(--wm-r);
+  box-shadow: var(--wm-shadow-card);
+}
 
-.wm-hero-grid .wm-form-card__title { margin-bottom: 18px; font-size: 20px; }
+.wm-call-card__ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: var(--wm-chip-green);
+  color: var(--wm-green-ink);
+}
 
-.wm-hero-grid .wm-field { margin-bottom: 12px; }
+.wm-call-card__ic svg { width: 22px; height: 22px; }
 
-.wm-hero-grid .wm-field :is(input, select) { min-height: 44px; padding-block: 9px; }
+#wm-main .wm-call-card__title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.3px;
+  color: var(--wm-navy);
+}
 
-.wm-hero-grid .wm-field textarea { min-height: 76px; }
+#wm-main .wm-call-card__text { margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--wm-muted); }
 
-.wm-hero-grid .wm-form-card__alt { margin-top: 12px; }
+.wm-call-card .wm-btn { width: 100%; }
+
+#wm-main .wm-call-card__alt {
+  align-self: stretch;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--wm-border);
+  font-size: 14.5px;
+  color: var(--wm-muted);
+}
+
+.wm-call-card__alt a { color: var(--wm-blue); font-weight: 700; }
 
 
-/* 3. Slim sections
+/* 3. Prefer to Write
+   --------------------------------------------------------------------------
+   Band 2: the project form in a white card, in the reading column under its
+   title. */
+
+.wm-form-card {
+  margin-top: 28px;
+  padding: clamp(24px, 3.4vw, 40px);
+  background: var(--wm-white);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--wm-r);
+  box-shadow: var(--wm-shadow-card);
+}
+
+.wm-fgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.wm-field { min-width: 0; margin-bottom: 16px; }
+
+.wm-field--full { grid-column: 1 / -1; }
+
+.wm-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--wm-navy);
+}
+
+.wm-field :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid #c2ccdb;
+  border-radius: var(--wm-r);
+  background: var(--wm-white);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--wm-ink);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.wm-field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23143c66' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px;
+}
+
+.wm-field textarea { min-height: 110px; resize: vertical; }
+
+.wm-field :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--wm-navy);
+  box-shadow: var(--wm-ring);
+}
+
+.wm-err { display: none; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--wm-danger-ink); }
+
+.wm-field.is-error :is(input, select) { border-color: var(--wm-danger-ink); }
+
+.wm-field.is-error .wm-err { display: block; }
+
+.wm-form-card__submit { width: 100%; margin-top: 4px; }
+
+.wm-form-card__ok {
+  display: none;
+  padding: 28px 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--wm-navy);
+}
+
+/* once sent, the form gives way to the thank-you line (set by page.js) */
+
+.wm-form-card.is-sent form { display: none; }
+
+.wm-form-card.is-sent .wm-form-card__ok { display: block; }
+
+/* 4. Slim sections
    --------------------------------------------------------------------------
    Shorter bands, the title stacked over its paragraph, and a closing row. */
 
@@ -157,43 +280,8 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-slim-foot--stack > p { flex: none; }
 
-/* How We Use AI: one white card on the tint, the copy inside. Same card as
-   the marketing services (no border, soft shadow), so the page keeps one
-   card language. */
-.wm-ai-card {
-  max-width: 1000px;
-  margin-inline: auto;
-  padding: clamp(24px, 3vw, 36px) clamp(22px, 3.6vw, 44px);
-  text-align: left;
-  background: var(--wm-white);
-  border-radius: var(--wm-r);
-  box-shadow: 0 1px 2px rgba(20, 40, 80, .05), 0 8px 24px rgba(20, 40, 80, .07);
-}
 
-.wm-ai-card .wm-sec-title { margin: 0 0 12px; }
-
-/* "slim" here means short: inside this card the copy runs the card's full
-   width (an exception to the 60% measure) so it takes fewer lines */
-#wm-main .wm-ai-card :is(.wm-sec-title, p) { max-width: none; }
-
-.wm-ai-card .wm-lead { margin: 0; font-size: 17px; line-height: 1.7; }
-
-.wm-ai-card .wm-lead + .wm-lead { margin-top: 12px; }
-
-#wm-main .wm-ai-lead { color: var(--wm-ink); }
-
-.wm-ai-close {
-  margin: 18px 0 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--wm-border);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--wm-navy);
-}
-
-
-/* 4. Your Business Deserves
+/* 5. Your Business Deserves
    --------------------------------------------------------------------------
    The five improvements as a list in two columns, split by hairlines. */
 
@@ -224,7 +312,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-feat-list svg { flex: none; width: 20px; height: 20px; color: var(--wm-green-ink); }
 
-/* 5. AI Is a Great Tool
+/* 6. AI Is a Great Tool
    --------------------------------------------------------------------------
    AI and the team as one strip in two columns, then the three "No" lines
    on one row. */
@@ -290,7 +378,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-nos svg { flex: none; width: 14px; height: 14px; color: var(--wm-danger-ink); }
 
-/* 6. Try Before You Buy
+/* 7. Try Before You Buy
    --------------------------------------------------------------------------
    One column: the offer, the six steps on a vertical numbered rail at text
    width, then the result and the call. */
@@ -479,58 +567,34 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 }
 #wm-main .wm-tbl__list .wm-tbl__close { margin-top: 10px; font-weight: 700; color: var(--wm-navy); }
 
-/* 7. Website Worth Marketing
-   --------------------------------------------------------------------------
-   One column. The argument, the four places people find you as a checked
-   list, then the services as tiles and the call. */
-
-/* the four ways people find you: text on a check, like the "No" lines in
-   Nearly 30 Years, in the light band's colours. Two on each side, sized to
-   their text so the two columns sit close. */
-.wm-checks {
-  list-style: none;
-  display: grid;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  gap: 12px 56px;
-  margin: 28px 0 0;
-  padding: 0;
-}
-
-#wm-main .wm-checks li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--wm-navy);
-}
-
-.wm-checks svg {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  padding: 4px;
-  border-radius: 50%;
+/* Step 6 is the offer itself: its name as a small green tag over the title */
+#wm-main .wm-tbl__list .wm-tbl__tag {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
   background: var(--wm-chip-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  line-height: 1.3;
+  text-transform: uppercase;
   color: var(--wm-green-ink);
 }
 
-#wm-main .wm-checks-close {
-  margin: 22px 0 0;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--wm-navy);
+/* 8. Website Worth Marketing
+   --------------------------------------------------------------------------
+   One column: the argument, then Website Evolution under a hairline with its
+   link. */
+
+.wm-evo {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(20, 60, 102, .14);
 }
 
-/* the right marketing: a short head over the grid */
-.wm-mk-sub { margin-top: 64px; }
-
-#wm-main .wm-mk-sub h3 {
-  margin: 0 0 8px;
+#wm-main .wm-evo__title {
+  margin: 0;
   font-size: 22px;
   font-weight: 800;
   line-height: 1.3;
@@ -538,55 +602,12 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   color: var(--wm-navy);
 }
 
-#wm-main .wm-mk-sub p { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--wm-muted); }
+#wm-main .wm-evo__kicker { margin: 4px 0 12px; font-size: 17px; font-weight: 700; color: var(--wm-green-ink); }
 
-/* the services: an open index, no boxes. One row per service across the
-   width (icon, name, description), split only by hairlines. On hover the
-   name turns green and the icon steps in. */
-.wm-svc {
-  list-style: none;
-  margin: 32px 0 0;
-  padding: 0;
-  border-top: 1px solid rgba(20, 60, 102, .14);
-}
-
-#wm-main .wm-svc li {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 340px) minmax(0, 1fr);
-  align-items: center;
-  gap: 0 28px;
-  padding: 22px 4px;
-  border-bottom: 1px solid rgba(20, 60, 102, .14);
-}
-
-.wm-svc__ic {
-  display: block;
-  color: var(--wm-blue);
-  transition: color .3s var(--wm-ease), transform .3s var(--wm-ease);
-}
-
-.wm-svc__ic svg { display: block; width: 28px; height: 28px; }
-
-#wm-main .wm-svc h4 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -.3px;
-  color: var(--wm-navy);
-  transition: color .3s var(--wm-ease);
-}
-
-#wm-main .wm-svc p { margin: 0; max-width: 56ch; font-size: 16px; line-height: 1.6; color: var(--wm-muted); }
-
-#wm-main .wm-svc li:hover h4 { color: var(--wm-green-ink); }
-
-#wm-main .wm-svc li:hover .wm-svc__ic { color: var(--wm-green-ink); transform: translateX(4px); }
-
-.wm-svc-cta { margin-top: 32px; }
+#wm-main .wm-evo p:not([class]) { margin: 0 0 24px; font-size: 16.5px; line-height: 1.7; color: var(--wm-muted); }
 
 
-/* 8. Nearly 30 Years
+/* 9. Nearly 30 Years
    --------------------------------------------------------------------------
    The three "No" lines sit under the copy, unboxed, and the 1997 card is
    centred against the whole left column. */
@@ -629,105 +650,6 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   background: rgba(255, 138, 128, .16);
   color: #ff8a80;
 }
-
-/* 9. Form card (it sits in the hero)
-   -------------------------------------------------------------------------- */
-
-.wm-form-card {
-  padding: clamp(24px, 3.4vw, 40px);
-  background: var(--wm-white);
-  border: 1px solid var(--wm-border);
-  border-radius: var(--wm-r);
-  box-shadow: var(--wm-shadow-card);
-}
-
-.wm-form-card__title {
-  margin: 0 0 22px;
-  font-size: var(--wm-step-2);
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -.01em;
-  color: var(--wm-navy);
-}
-
-.wm-fgrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 16px;
-}
-
-.wm-field { min-width: 0; margin-bottom: 16px; }
-
-.wm-field--full { grid-column: 1 / -1; }
-
-.wm-field label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--wm-navy);
-}
-
-.wm-field :is(input, select, textarea) {
-  display: block;
-  width: 100%;
-  min-height: 50px;
-  padding: 12px 14px;
-  border: 1px solid #c2ccdb;
-  border-radius: var(--wm-r);
-  background: var(--wm-white);
-  font: inherit;
-  font-size: 16px;
-  line-height: 1.4;
-  color: var(--wm-ink);
-  transition: border-color .2s, box-shadow .2s;
-}
-
-.wm-field select {
-  -webkit-appearance: none;
-  appearance: none;
-  padding-right: 44px;
-  cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23143c66' stroke-width='2' fill='none'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 16px center;
-  background-size: 12px;
-}
-
-.wm-field textarea { min-height: 110px; resize: vertical; }
-
-.wm-field :is(input, select, textarea):focus {
-  outline: none;
-  border-color: var(--wm-navy);
-  box-shadow: var(--wm-ring);
-}
-
-.wm-err { display: none; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--wm-danger-ink); }
-
-.wm-field.is-error :is(input, select) { border-color: var(--wm-danger-ink); }
-
-.wm-field.is-error .wm-err { display: block; }
-
-.wm-form-card__submit { width: 100%; margin-top: 4px; }
-
-.wm-form-card__ok {
-  display: none;
-  padding: 28px 0;
-  text-align: center;
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--wm-navy);
-}
-
-.wm-form-card__alt { margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--wm-muted); }
-
-.wm-form-card__alt a { color: var(--wm-blue); font-weight: 700; }
-
-/* once sent, the form gives way to the thank-you line (set by page.js) */
-
-.wm-form-card.is-sent form { display: none; }
-
-.wm-form-card.is-sent .wm-form-card__ok { display: block; }
 
 /* 10. Let's Talk
    --------------------------------------------------------------------------
@@ -883,9 +805,10 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 @keyframes wm-lift-halo { to { opacity: .18; } }
 
 
-/* 11. Phone call bar
+/* 11. Call bar (phones)
    --------------------------------------------------------------------------
-   Hidden while the hero buttons or the form are on screen (page.js). */
+   A Book a Call bar, hidden while the hero card or the form is on screen
+   (page.js). */
 
 .wm-mbar {
   position: fixed;
@@ -908,14 +831,13 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 /* 12. Breakpoints (widest first)
    -------------------------------------------------------------------------- */
 
-/* the hero stacks before the form squeezes the two-line title */
+/* the hero stacks before the call card squeezes the two-line title */
 @media (max-width: 1199px) {
   .wm-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .wm-hero-grid .wm-form-card { width: 100%; max-width: 640px; }
+  .wm-call-card { max-width: 480px; }
 }
 
 @media (max-width: 1000px) {
-  #wm-main .wm-svc li { grid-template-columns: 40px minmax(0, 240px) minmax(0, 1fr); gap: 0 20px; }
   .wm-feat-list { max-width: 100%; }
 
   .wm-contact { grid-template-columns: minmax(0, 1fr); }
@@ -932,7 +854,6 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   .wm-tbl .wm-tbl__list,
   .wm-tbl__end { max-width: 100%; }
   .wm-tbl__stat { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .wm-checks { grid-template-rows: none; grid-auto-flow: row; }
   .wm-hero h1 { font-size: clamp(20px, 6.6vw, 46px); }
   .wm-mbar { display: block; }
   .sf-footer { padding-bottom: 76px; }
@@ -941,22 +862,11 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 @media (max-width: 600px) {
   /* every call to action spans the column, like the hero's */
   .wm-btn-row .wm-btn,
-.wm-slim-foot--stack .wm-btn,
-.wm-tbl__cta .wm-btn { width: 100%; }
+  .wm-slim-foot--stack .wm-btn,
+  .wm-tbl__cta .wm-btn,
+  .wm-evo .wm-btn { width: 100%; }
   .wm-duo { grid-template-columns: minmax(0, 1fr); }
   .wm-fgrid { grid-template-columns: minmax(0, 1fr); }
-  /* phones: icon beside the name, the description under it */
-  #wm-main .wm-svc li {
-    grid-template-columns: 26px minmax(0, 1fr);
-    align-items: start;
-    gap: 4px 14px;
-    padding: 18px 0;
-  }
-  .wm-svc__ic { grid-row: 1 / 3; padding-top: 2px; }
-  .wm-svc__ic svg { width: 24px; height: 24px; }
-  #wm-main .wm-svc h4 { font-size: 17px; }
-  #wm-main .wm-svc p { font-size: 15px; }
-  .wm-svc-cta .wm-btn { width: 100%; }
   .wm-feat-list { grid-template-columns: minmax(0, 1fr); }
   .wm-feat-list li:nth-child(2) { border-top: 0; }
 }

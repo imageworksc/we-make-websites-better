@@ -15,7 +15,7 @@ css/chrome.css    Staging copy of the site header and footer (Search Funnels)
 css/page.css      This page's sections, Drupal rules, breakpoints, large screens
 js/script.js      Scroll reveals
 js/chrome.js      Staging nav: drawer, submenus, sticky shadow
-js/page.js        Form validation and sent state, phone call bar
+js/page.js        Form validation and sent state, Book a Call bar (phones)
 assets/img/       Logos
 ```
 
@@ -76,5 +76,3 @@ Bump the `?v=` on every stylesheet and script link whenever CSS or JS changes.
 ## Pending
 
 - [ ] Connect the form to the CRM (`js/page.js`, "Hook the form handler").
-- [ ] "Book a Call." under the form points to `/start-a-project`; swap for the
-      scheduling link if there is one.

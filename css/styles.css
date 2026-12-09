@@ -282,36 +282,6 @@ html:has(#wm-main) { scroll-padding-top: calc(var(--wm-nav-h) + 16px); }
 
 .wm-lead em { font-style: italic; }
 
-/* A line drawn under each of the four terms, one after the next, the first
-   time the section is read. Painted as a background so it survives a line
-   break instead of leaving a floating box behind the text.
-
-   A line, not a marker stroke, and the words are not bold. They were both —
-   a .34em wash of green under 700-weight navy — and four of those in one
-   sentence is what the sentence looked like to the client: heavy, and
-   done by a machine. One device is enough, and the thin one is the one that
-   still reads as a sentence with four things pointed out in it. */
-
-.wm-hl {
-  color: var(--wm-navy);
-  padding: 0 .02em .1em;
-  background-image: linear-gradient(var(--wm-green), var(--wm-green));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0 2px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: background-size .75s var(--wm-ease);
-  transition-delay: calc(var(--wm-i) * .24s + .3s);
-}
-
-.is-revealed .wm-hl { background-size: 100% 2px; }
-
-/* Without the reveal script there is nothing to trigger the sweep, so the
-   lines are simply there from the start. */
-
-html:has(#wm-main):not([data-anim="on"]) .wm-hl { background-size: 100% 2px; }
-
 /* --------------------------------------------------------------------------
    BUTTONS AND LINKS
    -------------------------------------------------------------------------- */
@@ -614,8 +584,6 @@ html:has(#wm-main):not([data-anim="on"]) .wm-hl { background-size: 100% 2px; }
   
   }
   [data-anim="on"] .wm-reveal { opacity: 1; transform: none; }
-  /* the lines stay, they just stop being drawn */
-  .wm-hl { background-size: 100% 2px; transition: none; }
 }
 
 @media print {
@@ -662,17 +630,6 @@ html:has(#wm-main):not([data-anim="on"]) .wm-hl { background-size: 100% 2px; }
 .wm-lead { font-size: 18px; line-height: 1.75; max-width: 720px; }
 
 .wm-btn { font-size: 15px; }
-
-/* The stagger index the marker sweep counts off. The shared block stops at
-   three; the sentence this page marks up runs to four. */
-
-.wm-hl-set .wm-hl:nth-of-type(1) { --wm-i: 0; }
-
-.wm-hl-set .wm-hl:nth-of-type(2) { --wm-i: 1; }
-
-.wm-hl-set .wm-hl:nth-of-type(3) { --wm-i: 2; }
-
-.wm-hl-set .wm-hl:nth-of-type(4) { --wm-i: 3; }
 
 /* The reference sizes its hero to hold a headline, a paragraph, a credentials
    pane and two buttons. With the pane and the graphic both gone this one has
