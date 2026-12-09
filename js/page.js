@@ -1,7 +1,7 @@
 /* ==========================================================================
    We Make Websites Better · page script
    1. Form: preselected interest, validation, sent state
-   2. Call bar (phones): hidden while the hero call or the form is on screen
+   2. Call bar (phones): hidden while the hero card or the form is on screen
    script.js (AI Website Design) runs the reveals; chrome.js runs the nav.
    ========================================================================== */
 
@@ -10,7 +10,7 @@
 
   /* 1. Form
      ------------------------------------------------------------------------ */
-  const card = document.querySelector('.wm-form-card');
+  const formWrap = document.querySelector('.wm-form');
   const form = document.getElementById('form-el');
   const interest = document.getElementById('f-interest');
 
@@ -30,7 +30,7 @@
     return value.length > 0;
   };
 
-  if (card && form) {
+  if (formWrap && form) {
     const required = form.querySelectorAll('[required]');
 
     // A field clears its error as soon as it becomes valid.
@@ -58,7 +58,7 @@
       }
 
       // Hook the form handler / CRM here.
-      card.classList.add('is-sent');
+      formWrap.classList.add('is-sent');
     });
   }
 

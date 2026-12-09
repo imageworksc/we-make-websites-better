@@ -6,7 +6,7 @@
    Sections follow the page, top to bottom:
      0. Running inside Drupal
      1. Base and text measure
-     2. Hero (copy and the call block)
+     2. Hero (copy and the call card)
      3. Prefer to Write (the project form)
      4. Slim sections (shared head and closing row)
      5. Your Business Deserves
@@ -82,7 +82,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-hero .wm-hero-sub { max-width: 60ch; }
 
-/* copy on the left, the call block on the right (it stacks under the copy
+/* copy on the left, the call card on the right (it stacks under the copy
    below 1200px, see Breakpoints) */
 .wm-hero-grid {
   display: grid;
@@ -91,82 +91,62 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   align-items: center;
 }
 
-/* the first step: one call, booked on the calendar. Open on the hero, no
-   card: a label, the title and its line, the button, and the link to write
-   instead. */
-.wm-call {
+/* the first step: one call, booked on the calendar. Writing instead is the
+   link under the button, down to the form. */
+.wm-call-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  padding: clamp(24px, 2.8vw, 34px);
+  background: var(--wm-white);
+  border-radius: var(--wm-r);
+  box-shadow: var(--wm-shadow-card);
 }
 
-#wm-main .wm-call__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 12px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+.wm-call-card__ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: var(--wm-chip-green);
   color: var(--wm-green-ink);
 }
 
-.wm-call__eyebrow svg { width: 16px; height: 16px; }
+.wm-call-card__ic svg { width: 22px; height: 22px; }
 
-#wm-main .wm-call__title {
+#wm-main .wm-call-card__title {
   margin: 0 0 6px;
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.3;
   letter-spacing: -.3px;
   color: var(--wm-navy);
 }
 
-#wm-main .wm-call__text { margin: 0 0 22px; font-size: 15.5px; line-height: 1.6; color: var(--wm-muted); }
+#wm-main .wm-call-card__text { margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--wm-muted); }
 
-.wm-call .wm-btn { width: 100%; }
+.wm-call-card .wm-btn { width: 100%; }
 
-#wm-main .wm-call__alt {
+#wm-main .wm-call-card__alt {
   align-self: stretch;
-  margin: 14px 0 0;
-  text-align: center;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--wm-border);
   font-size: 14.5px;
   color: var(--wm-muted);
 }
 
-#wm-main .wm-call__alt a { color: var(--wm-blue); font-weight: 700; }
+.wm-call-card__alt a { color: var(--wm-blue); font-weight: 700; }
 
 
 /* 3. Prefer to Write
    --------------------------------------------------------------------------
-   Band 2: the deep blue band of Nearly 30 Years, the title and its line in
-   white, the project form in a white card in the reading column. The band
-   turns its tokens light; the card turns them back for the form. */
+   Band 2: the project form open on the band, no container, in the reading
+   column under its title. */
 
-.wm-band--deep .wm-slim-head a { color: var(--wm-white); font-weight: 700; }
-
-.wm-band--deep .wm-slim-head a:is(:hover, :focus) { color: var(--wm-green); }
-
-.wm-band--deep .wm-form-card {
-  --wm-navy: #143c66;
-  --wm-muted: #5a6b82;
-  --wm-border: #e3eaf3;
-  --wm-text: var(--wm-ink);
-  --wm-heading: #143c66;
-  border: 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .12), 0 24px 48px rgba(5, 20, 45, .35);
-  color: var(--wm-ink);
-}
-
-.wm-form-card {
-  margin-top: 28px;
-  padding: clamp(24px, 3.4vw, 40px);
-  background: var(--wm-white);
-  border: 1px solid var(--wm-border);
-  border-radius: var(--wm-r);
-  box-shadow: var(--wm-shadow-card);
-}
+.wm-form { margin-top: 28px; }
 
 .wm-fgrid {
   display: grid;
@@ -226,9 +206,9 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-field.is-error .wm-err { display: block; }
 
-.wm-form-card__submit { width: 100%; margin-top: 4px; }
+.wm-form__submit { width: 100%; margin-top: 4px; }
 
-.wm-form-card__ok {
+.wm-form__ok {
   display: none;
   padding: 28px 0;
   text-align: center;
@@ -239,9 +219,9 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 /* once sent, the form gives way to the thank-you line (set by page.js) */
 
-.wm-form-card.is-sent form { display: none; }
+.wm-form.is-sent form { display: none; }
 
-.wm-form-card.is-sent .wm-form-card__ok { display: block; }
+.wm-form.is-sent .wm-form__ok { display: block; }
 
 /* 4. Slim sections
    --------------------------------------------------------------------------
@@ -1048,7 +1028,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 /* 11. Call bar (phones)
    --------------------------------------------------------------------------
-   A Book a Call bar, hidden while the hero call or the form is on screen
+   A Book a Call bar, hidden while the hero card or the form is on screen
    (page.js). */
 
 .wm-mbar {
@@ -1072,7 +1052,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 /* 12. Breakpoints (widest first)
    -------------------------------------------------------------------------- */
 
-/* the hero stacks before the call block squeezes the two-line title */
+/* the hero stacks before the call card squeezes the two-line title */
 @media (max-width: 1199px) {
   .wm-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .wm-call { max-width: 480px; }

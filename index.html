@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#143c66">
 <link rel="stylesheet" href="css/styles.css?v=33">
 <link rel="stylesheet" href="css/chrome.css?v=30">
-<link rel="stylesheet" href="css/page.css?v=86">
+<link rel="stylesheet" href="css/page.css?v=87">
 </head>
 <body>
 <a class="wm-skip-to-content" href="#wm-main">Skip to content</a>
@@ -114,25 +114,25 @@
 
       <!-- The first step is a call; writing instead goes to the form just
            below (#project-form). -->
-      <div class="wm-call" id="hero-cta">
-        <p class="wm-call__eyebrow"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Project call</p>
-        <p class="wm-call__title">Start With a Project Call</p>
-        <p class="wm-call__text">Pick a time on our calendar that works for you.</p>
+      <div class="wm-call-card" id="hero-cta">
+        <span class="wm-call-card__ic"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
+        <p class="wm-call-card__title">Start With a Project Call</p>
+        <p class="wm-call-card__text">Pick a time on our calendar that works for you.</p>
         <a class="wm-btn wm-btn--solid" href="https://calendly.com/scott-imageworkscreative/new-meeting" target="_blank" rel="noopener">Book a Call<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <p class="wm-call__alt">Prefer to write? <a href="#project-form">Tell us about your project</a></p>
+        <p class="wm-call-card__alt">Prefer to write? <a href="#project-form">Tell us about your project</a></p>
       </div>
     </div>
   </section>
 
   <!-- 2 · PREFER TO WRITE (the project form; every "Tell us about your
        project" and "Apply" link lands here) -->
-  <section class="wm-band wm-band--deep wm-band--slim" aria-labelledby="form-title" id="project-form">
+  <section class="wm-band wm-band--tint wm-band--slim" aria-labelledby="form-title" id="project-form">
     <div class="wm-wrap wm-wrap--read wm-reveal">
       <div class="wm-slim-head">
         <h2 class="wm-sec-title" id="form-title">Prefer to Write? <em>Tell Us About Your Project.</em></h2>
         <p class="wm-lead">Request a project conversation, or <a href="#tbyb">learn about our Try Before You Buy offer</a>.</p>
       </div>
-      <div class="wm-form-card">
+      <div class="wm-form">
         <form id="form-el" novalidate>
           <div class="wm-fgrid">
             <div class="wm-field">
@@ -176,9 +176,9 @@
               <textarea id="f-project" name="project"></textarea>
             </div>
           </div>
-          <button class="wm-btn wm-btn--solid wm-form-card__submit" type="submit">Request a Project Conversation<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="wm-btn wm-btn--solid wm-form__submit" type="submit">Request a Project Conversation<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </form>
-        <p class="wm-form-card__ok" id="form-ok" role="status" aria-live="polite">Thank you. We received your request.</p>
+        <p class="wm-form__ok" id="form-ok" role="status" aria-live="polite">Thank you. We received your request.</p>
       </div>
     </div>
   </section>
@@ -461,7 +461,7 @@
     </div>
   </section>
 
-  <!-- Phones only: the call bar, once the hero call has scrolled away. -->
+  <!-- Phones only: the call bar, once the hero card has scrolled away. -->
   <div class="wm-mbar" id="mbar"><a class="wm-btn wm-btn--solid" href="https://calendly.com/scott-imageworkscreative/new-meeting" target="_blank" rel="noopener">Book a Call. Make Your Website Better.</a></div>
 </main>
 </div>
@@ -518,6 +518,6 @@
 
 <script src="js/script.js?v=30" defer></script>
 <script src="js/chrome.js?v=30" defer></script>
-<script src="js/page.js?v=31" defer></script>
+<script src="js/page.js?v=32" defer></script>
 </body>
 </html>
