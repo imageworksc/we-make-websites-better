@@ -90,6 +90,14 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 /* 3. Hero
    -------------------------------------------------------------------------- */
 
+/* The design system lets the hero's ground run into the tint of the band
+   below. Here the band below is the form, which should read as its own
+   section: the hero ends on white with a hairline, so the two never mix. */
+.wm-hero {
+  background: var(--wm-white);
+  border-bottom: 1px solid var(--wm-border);
+}
+
 .wm-hero h1 { text-wrap: nowrap; }
 
 .wm-hero .wm-hero-sub { max-width: 60ch; }
