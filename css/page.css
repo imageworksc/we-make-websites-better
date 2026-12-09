@@ -314,29 +314,60 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 /* 6. AI Is a Great Tool
    --------------------------------------------------------------------------
-   AI and the team as one strip in two columns, then the three "No" lines
-   on one row. */
+   AI and the team side by side, no card: both on one rail that runs from
+   blue to green, an arrow between them for the handover. Then the three
+   "No" lines on one row. */
 
 .wm-duo {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 20px clamp(32px, 5vw, 72px);
+  gap: 20px 72px;
   margin-top: 36px;
-  padding: 24px clamp(20px, 3vw, 32px);
-  background: var(--wm-white);
-  border: 1px solid var(--wm-border);
-  border-radius: var(--wm-r);
-  box-shadow: var(--wm-shadow-flat);
 }
+
+/* the rail, level with the icons */
+.wm-duo::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--wm-chip-blue), var(--wm-green));
+}
+
+.wm-duo__to {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--wm-white);
+  box-shadow: 0 1px 2px rgba(20, 40, 80, .08), 0 4px 12px rgba(20, 40, 80, .1);
+  color: var(--wm-green-ink);
+  transform: translate(-50%, -50%);
+}
+
+.wm-duo__to svg { width: 14px; height: 14px; }
 
 .wm-duo__col p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--wm-muted); }
 
+/* the label sits on the rail; the band's ground behind it cuts the line */
 .wm-duo__col .wm-duo__tag {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 8px;
+  width: fit-content;
+  margin-bottom: 12px;
+  padding-right: 14px;
+  background: var(--wm-band-tint);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .12em;
@@ -358,25 +389,29 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-duo__ic svg { width: 16px; height: 16px; }
 
+/* the three on one row; the long last one wraps inside its own column */
 .wm-nos {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 24px;
   margin: 0;
   padding: 0;
 }
 
 .wm-nos li {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: 7px;
   font-size: 14px;
   font-weight: 700;
+  line-height: 20px;
   color: var(--wm-navy);
 }
 
-.wm-nos svg { flex: none; width: 14px; height: 14px; color: var(--wm-danger-ink); }
+/* the cross level with the first line */
+.wm-nos svg { flex: none; width: 14px; height: 14px; margin-top: 3px; color: var(--wm-danger-ink); }
 
 /* 7. Try Before You Buy
    --------------------------------------------------------------------------
@@ -1076,7 +1111,11 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   .wm-slim-foot--stack .wm-btn,
   .wm-tbl__cta .wm-btn,
   .wm-evo .wm-btn { width: 100%; }
-  .wm-duo { grid-template-columns: minmax(0, 1fr); }
+  /* phones: one column, no rail or arrow */
+  .wm-duo { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .wm-duo::before,
+  .wm-duo__to { display: none; }
+  .wm-nos { grid-template-columns: minmax(0, 1fr); }
   .wm-fgrid { grid-template-columns: minmax(0, 1fr); }
   .wm-feat-list { grid-template-columns: minmax(0, 1fr); }
   /* the flow stacks: the four sources two by two, the website under them */
