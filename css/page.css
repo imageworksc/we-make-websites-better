@@ -19,7 +19,7 @@
     11. Phone call bar
     12. Breakpoints (widest first)
     13. Large screens (QHD, 4K, 5K)
-    14. Review only: container widths (temporary)
+    14. Reading column
    ========================================================================== */
 
 /* 0. Running inside Drupal
@@ -984,74 +984,13 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 }
 
 
-/* 14. Review only: container widths (temporary)
+/* 14. Reading column
    --------------------------------------------------------------------------
-   js/review.js adds a ‹ width › control to the sections marked
-   data-wm-review and swaps one of these classes on their container. Each
-   class gives the centred column that width, plus the usual side gutters. Remove
-   this section, js/review.js and the data-wm-review attributes once a width
-   is chosen. */
+   Sections that are only reading (no graphic, no form) sit in a centred
+   720px column; the copy is left-aligned and runs the column's full width
+   instead of the 60% measure. 840px is the wider option if a section ever
+   needs it. */
 
-[data-wm-review] { position: relative; }
+.wm-wrap.wm-wrap--read { max-width: calc(720px + 2 * var(--wm-gutter)); }
 
-.wm-wrap.wm-w-960 { max-width: calc(960px + 2 * var(--wm-gutter)); }
-.wm-wrap.wm-w-840 { max-width: calc(840px + 2 * var(--wm-gutter)); }
-.wm-wrap.wm-w-720 { max-width: calc(720px + 2 * var(--wm-gutter)); }
-.wm-wrap.wm-w-660 { max-width: calc(660px + 2 * var(--wm-gutter)); }
-
-/* inside these sections the column is the measure: the copy, the lists and
-   the steps fill the chosen width instead of stopping at 60% on the left.
-   Text stays left-aligned; the column itself is centred (margin auto). */
-#wm-main [data-wm-review] :is(p, h2, h3, h4, ul, ol, .wm-slim-head, .wm-tbl__end) { max-width: none; }
-
-.wm-review {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  background: var(--wm-white);
-  border: 1px solid var(--wm-border);
-  border-radius: 999px;
-  box-shadow: 0 6px 18px rgba(20, 40, 80, .14);
-  font-size: 13px;
-  line-height: 1;
-  color: var(--wm-navy);
-}
-
-.wm-review__btn {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--wm-navy);
-  color: var(--wm-white);
-  font: inherit;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color .2s var(--wm-ease);
-}
-
-.wm-review__btn:hover { background: var(--wm-green-ink); }
-
-.wm-review__btn:focus-visible { outline: none; box-shadow: var(--wm-ring); }
-
-.wm-review__label { padding: 0 8px; white-space: nowrap; }
-
-.wm-review__label b { font-weight: 800; }
-
-.wm-review__label span { margin-left: 6px; color: var(--wm-faint); }
-
-/* below 820px every option is wider than the screen, so they all look the
-   same: no control there */
-@media (max-width: 820px) {
-  .wm-review { display: none; }
-}
-
+#wm-main .wm-wrap--read :is(p, h2, h3, h4, ul, ol, .wm-slim-head, .wm-tbl__end) { max-width: none; }
