@@ -314,62 +314,44 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 /* 6. AI Is a Great Tool
    --------------------------------------------------------------------------
-   AI and the team side by side, no card: both on one rail that runs from
-   blue to green, an arrow between them for the handover. Then the three
-   "No" lines on one row. */
+   AI and the team one under the other, no card: an icon on the left of
+   each, the label over the text beside it, a line joining the two icons
+   from blue to green. Then the three "No" lines on one row. */
 
 .wm-duo {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.wm-duo__col {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 40px minmax(0, 1fr);
   align-items: start;
-  gap: 20px 72px;
-  margin-top: 36px;
+  gap: 0 18px;
 }
 
-/* the rail, level with the icons */
-.wm-duo::before {
+/* the line from the first icon down to the second */
+.wm-duo__col:first-child::after {
   content: '';
   position: absolute;
-  top: 15px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--wm-chip-blue), var(--wm-green));
+  left: 19px;
+  top: 44px;
+  bottom: -20px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--wm-chip-blue), var(--wm-green));
 }
-
-.wm-duo__to {
-  position: absolute;
-  top: 16px;
-  left: 50%;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--wm-white);
-  box-shadow: 0 1px 2px rgba(20, 40, 80, .08), 0 4px 12px rgba(20, 40, 80, .1);
-  color: var(--wm-green-ink);
-  transform: translate(-50%, -50%);
-}
-
-.wm-duo__to svg { width: 14px; height: 14px; }
 
 .wm-duo__col p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--wm-muted); }
 
-/* the label sits on the rail; the band's ground behind it cuts the line */
+/* the label level with the middle of its icon */
 .wm-duo__col .wm-duo__tag {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: fit-content;
-  margin-bottom: 12px;
-  padding-right: 14px;
-  background: var(--wm-band-tint);
+  margin: 0 0 4px;
+  padding-top: 10px;
   font-size: 12px;
   font-weight: 800;
+  line-height: 20px;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--wm-navy);
@@ -378,8 +360,8 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 .wm-duo__ic {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--wm-tint-blue);
   color: var(--wm-blue);
@@ -387,7 +369,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-duo__ic--team { background: var(--wm-chip-green); color: var(--wm-green-ink); }
 
-.wm-duo__ic svg { width: 16px; height: 16px; }
+.wm-duo__ic svg { width: 18px; height: 18px; }
 
 /* the three on one row; the long last one wraps inside its own column */
 .wm-nos {
@@ -1111,10 +1093,6 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   .wm-slim-foot--stack .wm-btn,
   .wm-tbl__cta .wm-btn,
   .wm-evo .wm-btn { width: 100%; }
-  /* phones: one column, no rail or arrow */
-  .wm-duo { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .wm-duo::before,
-  .wm-duo__to { display: none; }
   .wm-nos { grid-template-columns: minmax(0, 1fr); }
   .wm-fgrid { grid-template-columns: minmax(0, 1fr); }
   .wm-feat-list { grid-template-columns: minmax(0, 1fr); }
