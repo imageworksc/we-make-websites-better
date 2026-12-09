@@ -91,54 +91,98 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   align-items: center;
 }
 
-/* the first step: one call, booked on the calendar. Writing instead is the
-   link under the button, down to the form. */
+/* the first step: one call, booked on the calendar. A deep blue card, so it
+   stands apart from the light hero, with a glimpse of the scheduler the
+   button opens. Writing instead is the link under the button. */
 .wm-call-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(24px, 2.8vw, 34px);
-  background: var(--wm-white);
+  padding: clamp(24px, 2.8vw, 32px);
+  background: linear-gradient(160deg, #1d528a, var(--wm-navy) 70%);
   border-radius: var(--wm-r);
-  box-shadow: var(--wm-shadow-card);
+  box-shadow: 0 2px 4px rgba(20, 40, 80, .1), 0 24px 48px rgba(20, 60, 102, .28);
+  color: var(--wm-white);
 }
 
-.wm-call-card__ic {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 18px;
-  border-radius: 50%;
-  background: var(--wm-chip-green);
-  color: var(--wm-green-ink);
+#wm-main .wm-call-card__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--wm-green);
 }
 
-.wm-call-card__ic svg { width: 22px; height: 22px; }
+.wm-call-card__eyebrow svg { width: 16px; height: 16px; }
 
 #wm-main .wm-call-card__title {
   margin: 0 0 6px;
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -.3px;
-  color: var(--wm-navy);
+  color: var(--wm-white);
 }
 
-#wm-main .wm-call-card__text { margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--wm-muted); }
+#wm-main .wm-call-card__text { margin: 0; font-size: 15.5px; line-height: 1.6; color: rgba(255, 255, 255, .72); }
+
+/* the scheduler glimpse: a week, then three times, one of each picked */
+.wm-call-card__cal {
+  align-self: stretch;
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 22px;
+  padding: 14px;
+  border-radius: var(--wm-r);
+  background: rgba(255, 255, 255, .07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+}
+
+.wm-call-card__days,
+.wm-call-card__slots {
+  display: grid;
+  gap: 6px;
+}
+
+.wm-call-card__days { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.wm-call-card__slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.wm-call-card__cal span {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, .78);
+}
+
+.wm-call-card__slots span { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+
+.wm-call-card__cal .wm-call-card__pick {
+  background: var(--wm-green);
+  box-shadow: none;
+  color: var(--wm-white);
+}
 
 .wm-call-card .wm-btn { width: 100%; }
 
 #wm-main .wm-call-card__alt {
   align-self: stretch;
-  margin: 18px 0 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--wm-border);
+  margin: 16px 0 0;
+  text-align: center;
   font-size: 14.5px;
-  color: var(--wm-muted);
+  color: rgba(255, 255, 255, .72);
 }
 
-.wm-call-card__alt a { color: var(--wm-blue); font-weight: 700; }
+#wm-main .wm-call-card__alt a { color: var(--wm-white); font-weight: 700; }
+
+.wm-call-card__alt a:is(:hover, :focus) { color: var(--wm-green); }
 
 
 /* 3. Prefer to Write
