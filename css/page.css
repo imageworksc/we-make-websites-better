@@ -92,8 +92,10 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 /* The design system lets the hero's ground run into the tint of the band
    below. Here the band below is the form, which should read as its own
-   section: the hero ends on white with a hairline, so the two never mix. */
+   section: the hero ends on white with a hairline, so the two never mix.
+   The same space above and below its content (the system trims the foot). */
 .wm-hero {
+  padding-block: clamp(48px, 5vw, 76px);
   background: var(--wm-white);
   border-bottom: 1px solid var(--wm-border);
 }
