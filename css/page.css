@@ -191,7 +191,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   left: calc(50% - 460px);
   width: 520px;
   height: 420px;
-  background: rgba(130, 196, 74, .28);
+  background: rgba(130, 196, 74, .18);
 }
 
 .wm-band--glass::after {
@@ -199,7 +199,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   right: calc(50% - 480px);
   width: 560px;
   height: 460px;
-  background: rgba(32, 95, 166, .22);
+  background: rgba(32, 95, 166, .14);
 }
 
 .wm-band--glass > * { position: relative; z-index: 1; }
