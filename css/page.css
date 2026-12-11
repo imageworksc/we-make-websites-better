@@ -8,7 +8,7 @@
      1. Base and text measure
      2. Reading column (the 840px column of the reading sections)
      3. Hero (copy and the call card)
-     4. Prefer to Write (the project form)
+     4. Prefer to Write (the project form, a drop-down)
      5. Slim sections (shared head and closing row)
      6. Your Business Deserves
      7. AI Is a Great Tool
@@ -161,11 +161,56 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 
 .wm-call-card__alt a { color: var(--wm-blue); font-weight: 700; }
 
+/* the link that drops the form down; its chevron turns while it is open */
+.wm-call-card__toggle { white-space: nowrap; }
+
+.wm-call-card__chev {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  vertical-align: -3px;
+  transition: transform .3s var(--wm-ease);
+}
+
+.wm-call-card__toggle[aria-expanded="true"] .wm-call-card__chev { transform: rotate(180deg); }
+
 
 /* 4. Prefer to Write
    --------------------------------------------------------------------------
    Band 2: the project form open on the band, no container, in the reading
-   column under its title. */
+   column under its title. The band drops down from the hero. */
+
+/* The drop-down: its row grows from 0fr to 1fr, so it opens to its real
+   height and pushes the page down. Closed only where scripts run (page.js
+   adds is-open); hidden, so its fields stay out of the tab order. */
+.wm-pushdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  transition: grid-template-rows .45s var(--wm-ease);
+}
+
+/* the jump stops with the band right under the sticky nav */
+#wm-main .wm-pushdown { scroll-margin-top: -16px; }
+
+/* scroll anchoring would follow the content the drop-down pushes away */
+#wm-main { overflow-anchor: none; }
+
+.wm-pushdown__inner {
+  min-height: 0;
+  overflow: hidden;
+  transition: visibility .45s;
+}
+
+@media (scripting: enabled) {
+  .wm-pushdown:not(.is-open) { grid-template-rows: 0fr; }
+  .wm-pushdown:not(.is-open) .wm-pushdown__inner { visibility: hidden; }
+}
+
+/* opened from further down the page: no animation, so the jump lands right */
+.wm-pushdown.is-instant,
+.wm-pushdown.is-instant .wm-pushdown__inner { transition: none; }
 
 .wm-form { margin-top: 28px; }
 

@@ -1,7 +1,8 @@
 /* ==========================================================================
    We Make Websites Better · page script
    1. Form: preselected interest, validation, sent state
-   2. Call bar (phones): hidden while the hero card or the form is on screen
+   2. Form drop-down: opened by every link to the form
+   3. Call bar (phones): hidden while the hero card or the form is on screen
    script.js (AI Website Design) runs the reveals; chrome.js runs the nav.
    ========================================================================== */
 
@@ -62,13 +63,42 @@
     });
   }
 
-  /* 2. Call bar (phones)
+  /* 2. Form drop-down
+     ------------------------------------------------------------------------
+     The hero link opens and closes it; any other link to the form opens it.
+     Opening leaves the link's own jump alone, so the page scrolls there. */
+  const panel = document.getElementById('project-form');
+  const toggle = document.querySelector('.wm-call-card__toggle');
+
+  if (panel && toggle) {
+    const setOpen = (open, instant = false) => {
+      panel.classList.toggle('is-instant', instant);
+      panel.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    document.querySelectorAll('a[href="#project-form"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (link !== toggle) {
+          setOpen(true, true);
+        } else if (panel.classList.contains('is-open')) {
+          event.preventDefault();
+          setOpen(false);
+        } else {
+          setOpen(true);
+        }
+      });
+    });
+
+    if (window.location.hash === '#project-form') setOpen(true, true);
+  }
+
+  /* 3. Call bar (phones)
      ------------------------------------------------------------------------ */
   const bar = document.getElementById('mbar');
   const heroButtons = document.getElementById('hero-cta');
-  const contact = document.getElementById('project-form');
 
-  if (bar && heroButtons && contact && 'IntersectionObserver' in window) {
+  if (bar && heroButtons && panel && 'IntersectionObserver' in window) {
     let heroVisible = true;
     let formVisible = false;
     const update = () => bar.classList.toggle('is-on', !heroVisible && !formVisible);
@@ -81,6 +111,6 @@
     new IntersectionObserver(([entry]) => {
       formVisible = entry.isIntersecting;
       update();
-    }, { threshold: 0.1 }).observe(contact);
+    }, { threshold: 0.1 }).observe(panel);
   }
 })();

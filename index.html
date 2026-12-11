@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#143c66">
 <link rel="stylesheet" href="css/styles.css?v=34">
 <link rel="stylesheet" href="css/chrome.css?v=30">
-<link rel="stylesheet" href="css/page.css?v=98">
+<link rel="stylesheet" href="css/page.css?v=99">
 </head>
 <body>
 <a class="wm-skip-to-content" href="#wm-main">Skip to content</a>
@@ -112,80 +112,86 @@
         <p class="wm-hero-sub">We help businesses transform <strong>outdated, ineffective, or poorly designed websites</strong> into beautiful, custom-designed websites that impress customers and leave a lasting impression. <strong>No templates. No AI-generated websites.</strong></p>
       </div>
 
-      <!-- The first step is a call; writing instead goes to the form just
-           below (#project-form). -->
+      <!-- The first step is a call; writing instead drops the form down
+           right under the hero (#project-form). -->
       <div class="wm-call-card" id="hero-cta">
         <span class="wm-call-card__ic"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
         <p class="wm-call-card__title">Start With a Project Call</p>
         <p class="wm-call-card__text">Pick a time on our calendar that works for you.</p>
         <a class="wm-btn wm-btn--solid" href="https://calendly.com/scott-imageworkscreative/new-meeting" target="_blank" rel="noopener">Book a Call<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <p class="wm-call-card__alt">Prefer to write? <a href="#project-form">Tell us about your project</a></p>
+        <p class="wm-call-card__alt">Prefer to write? <a class="wm-call-card__toggle" href="#project-form" aria-controls="project-form" aria-expanded="false">Tell us about your project<svg class="wm-call-card__chev" aria-hidden="true"><use href="#i-chevron"/></svg></a></p>
       </div>
     </div>
   </section>
 
-  <!-- 2 · PREFER TO WRITE (the project form; every "Tell us about your
-       project" and "Apply" link lands here) -->
-  <section class="wm-band wm-band--tint wm-band--slim wm-band--glass" aria-labelledby="form-title" id="project-form">
-    <div class="wm-wrap wm-wrap--read wm-reveal">
-      <div class="wm-slim-head">
-        <h2 class="wm-sec-title" id="form-title">Prefer to Write? <em>Tell Us About Your Project.</em></h2>
-        <p class="wm-lead">Request a project conversation, or <a href="#tbyb">learn about our Try Before You Buy offer</a>.</p>
-      </div>
-      <div class="wm-form">
-        <form id="form-el" novalidate>
-          <div class="wm-fgrid">
-            <div class="wm-field">
-              <label for="f-name">Name</label>
-              <input type="text" id="f-name" name="name" autocomplete="name" required>
-              <span class="wm-err">Please enter your name.</span>
-            </div>
-            <div class="wm-field">
-              <label for="f-business">Business name</label>
-              <input type="text" id="f-business" name="business" autocomplete="organization" required>
-              <span class="wm-err">Please enter your business name.</span>
-            </div>
-            <div class="wm-field">
-              <label for="f-email">Email</label>
-              <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
-              <span class="wm-err">Please enter a valid email address.</span>
-            </div>
-            <div class="wm-field">
-              <label for="f-phone">Phone</label>
-              <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required>
-              <span class="wm-err">Please enter your phone number.</span>
-            </div>
-            <div class="wm-field wm-field--full">
-              <label for="f-url">Website URL</label>
-              <input type="url" id="f-url" name="website" autocomplete="url" inputmode="url" autocapitalize="none" required>
-              <span class="wm-err">Please enter your website URL.</span>
-            </div>
-            <div class="wm-field wm-field--full">
-              <label for="f-interest">I'm interested in:</label>
-              <select id="f-interest" name="interest" required>
-                <option value="" selected disabled>Select one</option>
-                <option>Website Design</option>
-                <option>Website &amp; Marketing</option>
-                <option>Marketing Only</option>
-                <option>Try Before You Buy</option>
-              </select>
-              <span class="wm-err">Please choose one.</span>
-            </div>
-            <div class="wm-field wm-field--full">
-              <label for="f-project">Tell us about your project (optional)</label>
-              <textarea id="f-project" name="project"></textarea>
-            </div>
+  <!-- 2 · PREFER TO WRITE (the project form, closed on load: "Tell us about
+       your project" in the hero drops it down, and every other link to it
+       opens it too; without JavaScript it stays open) -->
+  <div class="wm-pushdown" id="project-form">
+    <div class="wm-pushdown__inner">
+      <section class="wm-band wm-band--tint wm-band--slim wm-band--glass" aria-labelledby="form-title">
+        <div class="wm-wrap wm-wrap--read wm-reveal">
+          <div class="wm-slim-head">
+            <h2 class="wm-sec-title" id="form-title">Prefer to Write? <em>Tell Us About Your Project.</em></h2>
+            <p class="wm-lead">Request a project conversation, or <a href="#tbyb">learn about our Try Before You Buy offer</a>.</p>
           </div>
-          <button class="wm-btn wm-btn--solid wm-form__submit" type="submit">Request a Project Conversation<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </form>
-        <p class="wm-form__ok" id="form-ok" role="status" aria-live="polite">Thank you. We received your request.</p>
-      </div>
+          <div class="wm-form">
+            <form id="form-el" novalidate>
+              <div class="wm-fgrid">
+                <div class="wm-field">
+                  <label for="f-name">Name</label>
+                  <input type="text" id="f-name" name="name" autocomplete="name" required>
+                  <span class="wm-err">Please enter your name.</span>
+                </div>
+                <div class="wm-field">
+                  <label for="f-business">Business name</label>
+                  <input type="text" id="f-business" name="business" autocomplete="organization" required>
+                  <span class="wm-err">Please enter your business name.</span>
+                </div>
+                <div class="wm-field">
+                  <label for="f-email">Email</label>
+                  <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
+                  <span class="wm-err">Please enter a valid email address.</span>
+                </div>
+                <div class="wm-field">
+                  <label for="f-phone">Phone</label>
+                  <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+                  <span class="wm-err">Please enter your phone number.</span>
+                </div>
+                <div class="wm-field wm-field--full">
+                  <label for="f-url">Website URL</label>
+                  <input type="url" id="f-url" name="website" autocomplete="url" inputmode="url" autocapitalize="none" required>
+                  <span class="wm-err">Please enter your website URL.</span>
+                </div>
+                <div class="wm-field wm-field--full">
+                  <label for="f-interest">I'm interested in:</label>
+                  <select id="f-interest" name="interest" required>
+                    <option value="" selected disabled>Select one</option>
+                    <option>Website Design</option>
+                    <option>Website &amp; Marketing</option>
+                    <option>Marketing Only</option>
+                    <option>Try Before You Buy</option>
+                  </select>
+                  <span class="wm-err">Please choose one.</span>
+                </div>
+                <div class="wm-field wm-field--full">
+                  <label for="f-project">Tell us about your project (optional)</label>
+                  <textarea id="f-project" name="project"></textarea>
+                </div>
+              </div>
+              <button class="wm-btn wm-btn--solid wm-form__submit" type="submit">Request a Project Conversation<svg class="wm-icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+            <p class="wm-form__ok" id="form-ok" role="status" aria-live="polite">Thank you. We received your request.</p>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
+  </div>
 
-  <!-- 3 · YOUR BUSINESS DESERVES (title over paragraph, the five improvements as a list, closing line and button) -->
+  <!-- 3 · YOUR BUSINESS DESERVES (title over paragraph, the improvements as a list, closing line and button; no reveal, since with the
+       form closed it starts on the first screen) -->
   <section class="wm-band wm-band--slim" aria-labelledby="deserves-title">
-    <div class="wm-wrap wm-wrap--read wm-reveal">
+    <div class="wm-wrap wm-wrap--read">
       <div class="wm-slim-head">
         <h2 class="wm-sec-title" id="deserves-title">Your Business Deserves a Website <em>That Stands Out.</em></h2>
         <p class="wm-lead">Your business may have changed considerably since your website was built. Maybe the design feels dated, the content is weak, or the entire experience looks like a hundred other websites. <strong>We make it better — from the first impression to the final click.</strong></p>
@@ -518,6 +524,6 @@
 
 <script src="js/script.js?v=30" defer></script>
 <script src="js/chrome.js?v=30" defer></script>
-<script src="js/page.js?v=32" defer></script>
+<script src="js/page.js?v=33" defer></script>
 </body>
 </html>
