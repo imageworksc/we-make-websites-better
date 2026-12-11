@@ -162,7 +162,7 @@ html:has(#wm-main) { scroll-behavior: smooth; }
 .wm-call-card__alt a { color: var(--wm-blue); font-weight: 700; }
 
 /* the link that drops the form down; its chevron turns while it is open */
-.wm-call-card__toggle { white-space: nowrap; }
+.wm-call-card__toggle { padding-block: 13px; white-space: nowrap; } /* padding: a 44px tap area */
 
 .wm-call-card__chev {
   display: inline-block;
@@ -643,6 +643,8 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   list-style: none;
   cursor: pointer;
   border-radius: var(--wm-r);
+  padding-block: 11px; /* a 44px tap area... */
+  margin-block: -11px; /* ...that takes no extra room */
 }
 
 .wm-tbl__item > summary::-webkit-details-marker { display: none; }

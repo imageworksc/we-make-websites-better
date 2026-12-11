@@ -15,12 +15,12 @@ css/chrome.css    Staging copy of the site header and footer (Search Funnels)
 css/page.css      This page's sections, Drupal rules, breakpoints, large screens
 js/script.js      Scroll reveals
 js/chrome.js      Staging nav: drawer, submenus, sticky shadow
-js/page.js        Form validation and sent state, Book a Call bar (phones)
+js/page.js        Form (validation, sent state, drop-down), Book a Call bar (phones)
 assets/img/       Logos
 ```
 
 JavaScript is ES2015+ (`const`/`let`, arrow functions). State changes are
-classes (`is-error`, `is-sent`, `is-on`), never inline styles.
+classes (`is-error`, `is-sent`, `is-open`, `is-on`), never inline styles.
 
 ## Running inside Drupal
 
