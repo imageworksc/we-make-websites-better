@@ -505,6 +505,9 @@ html:has(#wm-main) { scroll-behavior: smooth; }
   color: var(--wm-green-ink);
 }
 
+/* "So far! 🤞" stays together on one line */
+.wm-tbl__sofar { font-weight: 700; color: var(--wm-navy); white-space: nowrap; }
+
 .wm-tbl__cta {
   display: flex;
   flex-wrap: wrap;
